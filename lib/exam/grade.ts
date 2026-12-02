@@ -1,5 +1,3 @@
-import type { QuestionKind } from "./questions.ts";
-
 /** What the student sent back, by question shape. */
 export type Response =
   | { kind: "single" | "multiple"; picked: number[] }
@@ -7,7 +5,10 @@ export type Response =
   | { kind: "matching"; assigned: (number | null)[] };
 
 export interface Gradable {
-  kind: QuestionKind;
+  // Plain string rather than a union: a diagram question is marked like a
+  // matching one, and every branch here already falls through to no marks
+  // for a shape it does not recognise.
+  kind: string;
   options?: string[] | null;
   answer_indexes?: number[] | null;
   steps?: string[] | null;
@@ -71,7 +72,9 @@ export function grade(q: Gradable, response: Response | null): Mark {
     return { score, correct: score === 100, detail };
   }
 
-  if (q.kind === "matching") {
+  // A diagram question assigns a label to each lettered point, which is a
+  // matching question that happens to be drawn. Same marking.
+  if (q.kind === "matching" || q.kind === "diagram") {
     if (response.kind !== "matching") return { score: 0, correct: false, detail: [] };
     const pairs = q.pairs ?? [];
     const assigned = response.assigned ?? [];

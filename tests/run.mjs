@@ -16,7 +16,15 @@ for (const file of files) {
   try {
     execFileSync(
       process.execPath,
-      ["--experimental-strip-types", "--no-warnings", path.join(here, file)],
+      [
+        "--experimental-strip-types",
+        "--no-warnings",
+        // Resolves `server-only`, the `@/*` alias and extensionless imports,
+        // so a test can import the app's modules exactly as the app does.
+        "--import",
+        path.join(here, "..", "scripts", "register-hooks.mjs"),
+        path.join(here, file),
+      ],
       { stdio: "inherit", cwd: path.join(here, "..") },
     );
   } catch {

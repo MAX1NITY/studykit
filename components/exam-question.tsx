@@ -1,6 +1,7 @@
 "use client";
 
 import type { Presented, Submitted } from "@/lib/exam/select";
+import { diagram as findDiagram } from "@/lib/exam/diagrams";
 
 const LETTERS = ["A", "B", "C", "D", "E", "F", "G"];
 
@@ -20,7 +21,9 @@ export function emptyAnswer(q: Presented): Submitted {
     // can be marked rather than a blank.
     return { arranged: (q.steps ?? []).map((_, i) => i) };
   }
-  if (q.kind === "matching") return { chose: (q.lefts ?? []).map(() => null) };
+  if (q.kind === "matching" || q.kind === "diagram") {
+    return { chose: (q.lefts ?? []).map(() => null) };
+  }
   return { picked: [] };
 }
 
@@ -155,13 +158,26 @@ export function ExamQuestion({
     );
   }
 
-  // ------------------------------------------------------------ matching
-  if (question.kind === "matching") {
+  // --------------------------------------------------- matching and diagram
+  if (question.kind === "matching" || question.kind === "diagram") {
     const lefts = question.lefts ?? [];
     const rights = question.rights ?? [];
     const chose = "chose" in value ? value.chose : lefts.map(() => null);
 
+    const drawing = findDiagram(question.diagram);
+
     return (
+      <>
+        {drawing ? (
+          <figure className="mt-5 overflow-hidden rounded-sm border border-rule p-3 text-ink">
+            {/* The drawings are this app's own source, not anything a user
+                supplies, so there is nothing here to sanitise. */}
+            <div
+              className="[&_svg]:h-auto [&_svg]:w-full"
+              dangerouslySetInnerHTML={{ __html: drawing }}
+            />
+          </figure>
+        ) : null}
       <ul className="mt-5 space-y-2">
         {lefts.map((left, i) => {
           const verdict = detail?.[i];
@@ -200,6 +216,7 @@ export function ExamQuestion({
           );
         })}
       </ul>
+      </>
     );
   }
 
@@ -214,5 +231,6 @@ export function pickHint(question: Presented): string | null {
   }
   if (question.kind === "ordering") return "(Put the steps in order.)";
   if (question.kind === "matching") return "(Match each item.)";
+  if (question.kind === "diagram") return "(Identify each lettered point.)";
   return null;
 }

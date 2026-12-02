@@ -37,7 +37,7 @@ export default async function PrepPage() {
     .then((c) => c.length > 0)
     .catch(() => false);
 
-  const [{ data: overviewRows }, { data: poolRows }, { data: answerRows }, { data: sittingRows }] =
+  const [{ data: overviewRows }, { data: poolRows }, { data: answerRows }] =
     await Promise.all([
       supabase.from("exam_prep_overview").select("*").eq("id", prep.id),
       supabase.from("exam_pool_stats").select("domain, pool").eq("prep_id", prep.id),
@@ -45,12 +45,6 @@ export default async function PrepPage() {
         .from("exam_answer_stats")
         .select("domain, answered, accuracy")
         .eq("prep_id", prep.id),
-      supabase
-        .from("exam_sittings")
-        .select("id, started_at, submitted_at, score_percent, question_ids")
-        .eq("prep_id", prep.id)
-        .order("started_at", { ascending: false })
-        .limit(6),
     ]);
 
   const overview = (overviewRows?.[0] ?? {
@@ -74,15 +68,7 @@ export default async function PrepPage() {
   );
 
   const quota = domainQuota(EXAM.questions);
-  const sittings = (sittingRows ?? []) as {
-    id: string;
-    started_at: string;
-    submitted_at: string | null;
-    score_percent: number | null;
-    question_ids: string[];
-  }[];
 
-  const ready = DOMAINS.every((d) => (pool.get(d.id) ?? 0) >= quota[d.id]);
   const hasMaterial = overview.chapters > 0;
 
   return (
@@ -127,12 +113,10 @@ export default async function PrepPage() {
             Study questions
           </Link>
           <Link
-            href="/prep/test"
-            className={`rounded-sm border px-4 py-2.5 text-[14px] font-medium ${
-              ready ? "border-ink" : "pointer-events-none border-rule text-mute"
-            }`}
+            href="/prep/exam"
+            className="rounded-sm border border-ink px-4 py-2.5 text-[14px] font-medium"
           >
-            {ready ? "Sit a mock exam" : `Mock needs a fuller question pool`}
+            Sit the practice exam
           </Link>
         </div>
 
@@ -207,50 +191,6 @@ export default async function PrepPage() {
                 : ""}
               . This one just keeps going; there is nothing to finish.
             </p>
-          </section>
-        ) : null}
-
-        {/* ------------------------------------------------------ mock exams */}
-        {sittings.length ? (
-          <section className="mt-12">
-            <h2 className="read text-[20px]">Mock exams</h2>
-            <ul className="mt-4 border-t border-rule">
-              {sittings.map((s) => (
-                <li key={s.id} className="border-b border-rule">
-                  {s.submitted_at ? (
-                    <Link
-                      href={`/prep/test/${s.id}`}
-                      className="group flex items-baseline justify-between gap-4 py-3.5"
-                    >
-                      <span className="text-[15px] group-hover:underline group-hover:underline-offset-4">
-                        {s.question_ids.length} questions {"·"}{" "}
-                        {since(s.started_at)}
-                      </span>
-                      <span
-                        className={`shrink-0 text-[15px] font-medium ${
-                          (s.score_percent ?? 0) >= 70 ? "text-sure" : "text-brass"
-                        }`}
-                      >
-                        {s.score_percent}%
-                      </span>
-                    </Link>
-                  ) : (
-                    <div className="flex items-baseline justify-between gap-4 py-3.5">
-                      <span className="text-[15px] text-mute">
-                        {s.question_ids.length} questions {"·"}{" "}
-                        started {since(s.started_at)}
-                      </span>
-                      <Link
-                        href="/prep/test"
-                        className="shrink-0 text-[13px] text-brass hover:underline"
-                      >
-                        resume
-                      </Link>
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
           </section>
         ) : null}
 

@@ -18,9 +18,11 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 
 const isFile = (p) => existsSync(p) && statSync(p).isFile();
 
-/** The first of base, base.ts, base.tsx, base/index.ts that exists. */
+/** The first of base, base.ts, base.tsx, base.json, base/index.ts that exists. */
 function probe(base) {
-  return [base, `${base}.ts`, `${base}.tsx`, path.join(base, "index.ts")].find(isFile);
+  return [base, `${base}.ts`, `${base}.tsx`, `${base}.json`, path.join(base, "index.ts")].find(
+    isFile,
+  );
 }
 
 export async function resolve(specifier, context, next) {
@@ -30,7 +32,15 @@ export async function resolve(specifier, context, next) {
 
   if (specifier.startsWith("@/")) {
     const found = probe(path.join(ROOT, specifier.slice(2)));
-    if (found) return { url: pathToFileURL(found).href, shortCircuit: true };
+    if (found) {
+      // The bundler imports JSON without an attribute; Node needs to be told.
+      const format = found.endsWith(".json") ? "json" : undefined;
+      return {
+        url: pathToFileURL(found).href,
+        shortCircuit: true,
+        ...(format ? { format, importAttributes: { type: "json" } } : {}),
+      };
+    }
   }
 
   try {

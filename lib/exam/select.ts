@@ -5,7 +5,7 @@
  * that decide what gets asked and whether two questions are the same one, and
  * rules like that are worth testing directly rather than through a route.
  */
-import { DOMAINS, OBJECTIVE_IDS, domainQuota, EXAM } from "./core1.ts";
+import { DOMAINS, OBJECTIVE_IDS } from "./core1.ts";
 import { partCount, type SourceLike } from "../ai/material.ts";
 
 /**
@@ -99,82 +99,6 @@ export interface Pickable {
   kind: string;
 }
 
-/**
- * Chooses the questions for one mock exam.
- *
- * Domain counts come straight from the published weights, so a sitting is
- * shaped like the real paper rather than like whatever happens to be in the
- * pool. Performance-based shapes are capped at five across the whole paper,
- * which is what CompTIA says to expect; the rest is single-answer with some
- * Select TWO.
- *
- * Ordinary questions are placed first and the performance-based ones are
- * added into the remaining room. Taking questions as they came would spend
- * the five-question budget on the first domain drawn and then refuse the
- * paper for want of single-answer questions in the last one, which is a
- * refusal the pool did not deserve.
- *
- * A pool genuinely too thin for a domain is reported in `shortfall` rather
- * than quietly producing an 80-question paper that looks complete.
- */
-export function composeSitting<T extends Pickable>(
-  pool: T[],
-  total = EXAM.questions,
-): { ids: string[]; shortfall: Record<string, number> } {
-  const quota = domainQuota(total);
-  const shortfall: Record<string, number> = {};
-  const picked: T[] = [];
-
-  const isPbq = (q: T) => q.kind === "ordering" || q.kind === "matching";
-
-  const plain = new Map<string, T[]>();
-  const pbq = new Map<string, T[]>();
-  for (const q of pool) {
-    const bucket = isPbq(q) ? pbq : plain;
-    if (!bucket.has(q.domain)) bucket.set(q.domain, []);
-    bucket.get(q.domain)!.push(q);
-  }
-
-  const PBQ_CAP = 5;
-  // Spread the performance-based questions over the domains that have any,
-  // rather than putting all five in whichever one is drawn first.
-  const withPbq = shuffle(
-    Object.keys(quota).filter((d) => (pbq.get(d) ?? []).length > 0),
-  );
-  const allowance = new Map<string, number>();
-  for (let i = 0; i < PBQ_CAP && withPbq.length; i += 1) {
-    const d = withPbq[i % withPbq.length];
-    allowance.set(d, (allowance.get(d) ?? 0) + 1);
-  }
-
-  for (const [domainId, want] of Object.entries(quota)) {
-    const ordinary = shuffle(plain.get(domainId) ?? []);
-    const performance = shuffle(pbq.get(domainId) ?? []);
-
-    const take: T[] = [];
-    // Never let the performance-based shapes crowd out the paper: at most
-    // its allowance, and never more than a third of a small domain's quota.
-    const room = Math.min(
-      allowance.get(domainId) ?? 0,
-      performance.length,
-      Math.max(1, Math.floor(want / 3)),
-    );
-    take.push(...performance.slice(0, room));
-    take.push(...ordinary.slice(0, Math.max(0, want - take.length)));
-
-    // Still short on ordinary questions: rather than refuse the paper, use
-    // more of what there is.
-    if (take.length < want) {
-      take.push(...performance.slice(room, room + (want - take.length)));
-    }
-
-    if (take.length < want) shortfall[domainId] = want - take.length;
-    picked.push(...take);
-  }
-
-  return { ids: shuffle(picked).map((q) => q.id), shortfall };
-}
-
 export function shuffle<T>(items: T[]): T[] {
   const out = [...items];
   for (let i = out.length - 1; i > 0; i -= 1) {
@@ -226,6 +150,8 @@ export interface Presented {
   /** matching: the fixed left-hand items and the shuffled values to assign. */
   lefts?: string[];
   rights?: string[];
+  /** diagram: which drawing to show above the lettered points. */
+  diagram?: string;
 }
 
 export interface Answerable {
@@ -238,6 +164,7 @@ export interface Answerable {
   answer_indexes?: number[] | null;
   steps?: string[] | null;
   pairs?: { left: string; right: string }[] | null;
+  diagram?: string | null;
 }
 
 /**
@@ -272,10 +199,11 @@ export function present(q: Answerable): Presented {
     return out;
   }
 
-  if (q.kind === "matching") {
+  if (q.kind === "matching" || q.kind === "diagram") {
     const pairs = q.pairs ?? [];
     out.lefts = pairs.map((p) => p.left);
     out.rights = displayOrder(`${q.id}:right`, pairs.length).map((i) => pairs[i].right);
+    if (q.diagram) out.diagram = q.diagram;
     return out;
   }
 
@@ -325,7 +253,7 @@ export function interpret(
     return { kind: "ordering", order: back };
   }
 
-  if (q.kind === "matching") {
+  if (q.kind === "matching" || q.kind === "diagram") {
     if (!("chose" in submitted)) return null;
     const order = displayOrder(`${q.id}:right`, (q.pairs ?? []).length);
     const assigned = (submitted.chose ?? []).map((shown) =>

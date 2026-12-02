@@ -7,9 +7,8 @@
  */
 import assert from "node:assert/strict";
 
-const { declaredObjectives, fingerprint, composeSitting, displayOrder } =
+const { declaredObjectives, fingerprint, displayOrder } =
   await import("../lib/exam/select.ts");
-const { domainQuota, EXAM } = await import("../lib/exam/core1.ts");
 
 // --------------------------------------------- reading a chapter's header
 const header = `Virtualization and
@@ -66,74 +65,6 @@ assert.notEqual(
   fingerprint("A technician replaces a failing SATA drive in a desktop."),
   fingerprint("A technician configures a wireless access point for a small office."),
 );
-
-// ------------------------------------------------------ composing a mock
-const kinds = ["single", "single", "single", "multiple", "ordering", "matching"];
-const pool = [];
-let n = 0;
-for (const d of ["1.0", "2.0", "3.0", "4.0", "5.0"]) {
-  for (let i = 0; i < 40; i += 1) {
-    pool.push({ id: `q${n}`, domain: d, kind: kinds[n % kinds.length] });
-    n += 1;
-  }
-}
-
-const sitting = composeSitting(pool, EXAM.questions);
-assert.equal(sitting.ids.length, EXAM.questions, "a full paper is 90 questions");
-assert.deepEqual(sitting.shortfall, {}, "a full pool leaves nothing short");
-assert.equal(new Set(sitting.ids).size, EXAM.questions, "no question twice in one sitting");
-
-const quota = domainQuota(EXAM.questions);
-const got = {};
-for (const id of sitting.ids) {
-  const d = pool.find((q) => q.id === id).domain;
-  got[d] = (got[d] ?? 0) + 1;
-}
-assert.deepEqual(got, quota, "domain counts follow the published weights");
-
-const pbqs = sitting.ids.filter((id) => {
-  const k = pool.find((q) => q.id === id).kind;
-  return k === "ordering" || k === "matching";
-}).length;
-assert.ok(pbqs <= 5, `performance-based shapes capped at five, got ${pbqs}`);
-assert.ok(pbqs >= 1, "a pool with them should put some in");
-
-// A pool that is mostly performance-based must still yield a full paper
-// rather than refuse one: the cap is a preference, not a reason to fail.
-const lopsided = [];
-let k = 0;
-for (const d of ["1.0", "2.0", "3.0", "4.0", "5.0"]) {
-  for (let i = 0; i < 40; i += 1) {
-    lopsided.push({
-      id: `p${k}`,
-      domain: d,
-      // Only a quarter of the pool is single-answer.
-      kind: i % 4 === 0 ? "single" : i % 2 === 0 ? "ordering" : "matching",
-    });
-    k += 1;
-  }
-}
-const stretched = composeSitting(lopsided, EXAM.questions);
-assert.deepEqual(stretched.shortfall, {}, "a lopsided pool still fills a paper");
-assert.equal(stretched.ids.length, EXAM.questions);
-assert.equal(new Set(stretched.ids).size, EXAM.questions);
-
-// And when the pool really is too thin, it says so rather than setting a
-// short paper that looks complete.
-const genuinelyThin = lopsided.filter((q) => q.domain !== "4.0").slice(0, 60);
-const thinResult = composeSitting(genuinelyThin, EXAM.questions);
-assert.ok(
-  Object.keys(thinResult.shortfall).length > 0,
-  "a thin pool reports a shortfall",
-);
-assert.ok(thinResult.ids.length < EXAM.questions);
-
-// A thin pool reports exactly what is missing instead of a short paper that
-// looks complete.
-const thin = pool.filter((q) => q.domain !== "2.0");
-const short = composeSitting(thin, EXAM.questions);
-assert.equal(short.shortfall["2.0"], quota["2.0"]);
-assert.equal(short.ids.length, EXAM.questions - quota["2.0"]);
 
 // ------------------------------------------------------- display order
 const first = displayOrder("question-abc", 5);

@@ -12,7 +12,7 @@ import {
   pickHint,
 } from "@/components/exam-question";
 
-type Draft = Record<string, Submitted>;
+type Answers = Record<string, Submitted>;
 
 /** mm:ss, or h:mm:ss once there is an hour on the clock. */
 function clock(ms: number): string {
@@ -24,52 +24,53 @@ function clock(ms: number): string {
   return h ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
 }
 
-export function Exam({
-  sittingId,
+/**
+ * The practice exam, run the way the real one runs.
+ *
+ * Nothing is marked while it is open and nothing on screen says whether an
+ * answer was right. That is the point of it: being told after each question
+ * turns an exam into a quiz, and the habit it builds — waiting to find out
+ * before moving on — is the opposite of what the real paper asks for.
+ */
+export function Paper({
+  attemptId,
   questions,
-  draft: initialDraft,
+  answers: initialAnswers,
   msRemaining,
 }: {
-  sittingId: string;
+  attemptId: string;
   questions: Presented[];
-  draft: Draft;
+  answers: Answers;
   msRemaining: number;
 }) {
   const router = useRouter();
   const [at, setAt] = useState(0);
-  const [draft, setDraft] = useState<Draft>(initialDraft);
+  const [answers, setAnswers] = useState<Answers>(initialAnswers);
   const [flagged, setFlagged] = useState<Set<string>>(new Set());
   const [showNav, setShowNav] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<ApiFailure | null>(null);
-
-  // A deadline, not a countdown. A sleeping tab stops firing intervals, so a
-  // counter that ticked down would come back owing minutes it never spent;
-  // this works out what is left from the wall clock each time instead. It is
-  // fixed on mount rather than during render, because the time is only known
-  // on the client.
   const [left, setLeft] = useState(msRemaining);
 
-  const draftRef = useRef(draft);
+  const answersRef = useRef(answers);
   const submittedRef = useRef(false);
+  const dirty = useRef(false);
 
   const question = questions[at];
   const answeredCount = useMemo(
-    () => questions.filter((q) => isAnswered(draft[q.id])).length,
-    [draft, questions],
+    () => questions.filter((q) => isAnswered(answers[q.id])).length,
+    [answers, questions],
   );
 
-  // --------------------------------------------------------------- submit
   const finish = useCallback(async () => {
     if (submittedRef.current) return;
     submittedRef.current = true;
     setSubmitting(true);
 
-    const result = await postJSON<{ id: string }>(
-      `/api/prep/sittings/${sittingId}`,
-      { draft: draftRef.current },
-    );
+    const result = await postJSON<{ id: string }>(`/api/exam/${attemptId}`, {
+      answers: answersRef.current,
+    });
 
     if (!result.ok) {
       submittedRef.current = false;
@@ -77,12 +78,12 @@ export function Exam({
       return setError(result.error);
     }
 
-    router.push(`/prep/test/${sittingId}`);
-  }, [router, sittingId]);
+    router.push(`/prep/exam/${attemptId}/result`);
+  }, [attemptId, router]);
 
-  // Tick the clock, and hand the paper in the moment it reaches zero. The
-  // deadline is fixed once, here, because the current time is only knowable
-  // on the client.
+  // A deadline worked out from the wall clock, not a counter: a sleeping tab
+  // stops firing intervals, and a counter would come back owing minutes it
+  // never spent.
   useEffect(() => {
     const endsAt = Date.now() + msRemaining;
     const id = setInterval(() => {
@@ -93,36 +94,39 @@ export function Exam({
     return () => clearInterval(id);
   }, [msRemaining, finish]);
 
-  // The autosave timer reads the draft twenty seconds after the fact, so it
-  // needs the latest one rather than the one captured when it was set up.
   useEffect(() => {
-    draftRef.current = draft;
-  }, [draft]);
+    answersRef.current = answers;
+  }, [answers]);
 
-  // Save every twenty seconds, so a closed tab or a dead battery costs at
-  // most the last few answers rather than the paper.
-  const dirty = useRef(false);
+  // Save every twenty seconds, so a closed tab or a flat battery costs the
+  // last few answers rather than the paper.
   useEffect(() => {
     const id = setInterval(() => {
       if (!dirty.current || submittedRef.current) return;
       dirty.current = false;
-      void postJSON(`/api/prep/sittings/${sittingId}`, { draft: draftRef.current }, "PUT");
+      void postJSON(
+        `/api/exam/${attemptId}`,
+        { answers: answersRef.current },
+        "PUT",
+      );
     }, 20_000);
     return () => clearInterval(id);
-  }, [sittingId]);
+  }, [attemptId]);
 
   const answer = (next: Submitted) => {
     dirty.current = true;
-    setDraft((d) => ({ ...d, [question.id]: next }));
+    setAnswers((a) => ({ ...a, [question.id]: next }));
   };
 
-  const go = (index: number) => {
-    setAt(Math.max(0, Math.min(questions.length - 1, index)));
-    setShowNav(false);
-    window.scrollTo({ top: 0 });
-  };
+  const go = useCallback(
+    (index: number) => {
+      setAt(Math.max(0, Math.min(questions.length - 1, index)));
+      setShowNav(false);
+      window.scrollTo({ top: 0 });
+    },
+    [questions.length],
+  );
 
-  // Arrow keys move between questions, which is how the real thing is sat.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
@@ -132,8 +136,7 @@ export function Exam({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [at, questions.length]);
+  }, [at, go]);
 
   const hint = pickHint(question);
   const urgent = left < 5 * 60 * 1000;
@@ -151,7 +154,6 @@ export function Exam({
 
   return (
     <>
-      {/* ------------------------------------------------------ the clock */}
       <div className="sticky top-0 z-10 -mx-4 flex items-center justify-between gap-3 border-b border-rule bg-bg px-4 py-2.5 sm:-mx-6 sm:px-6">
         <button
           type="button"
@@ -166,7 +168,6 @@ export function Exam({
         <div className="flex items-center gap-4">
           <span className="text-[13px] text-mute">{answeredCount} answered</span>
           <span
-            aria-live="off"
             className={`font-mono text-[15px] tabular-nums ${urgent ? "text-mark" : "text-ink"}`}
           >
             {clock(left)}
@@ -174,12 +175,11 @@ export function Exam({
         </div>
       </div>
 
-      {/* ------------------------------------------------- the navigator */}
       {showNav ? (
         <div className="mt-4 rounded-sm border border-rule p-3">
           <div className="grid grid-cols-10 gap-1.5">
             {questions.map((q, i) => {
-              const done = isAnswered(draft[q.id]);
+              const done = isAnswered(answers[q.id]);
               const flag = flagged.has(q.id);
               return (
                 <button
@@ -211,14 +211,13 @@ export function Exam({
         </div>
       ) : null}
 
-      {/* ------------------------------------------------- the question */}
       <div className="mt-7">
         <p className="read text-[19px] leading-relaxed">{question.stem}</p>
         {hint ? <p className="mt-1.5 text-[13px] text-mute">{hint}</p> : null}
 
         <ExamQuestion
           question={question}
-          value={draft[question.id] ?? emptyAnswer(question)}
+          value={answers[question.id] ?? emptyAnswer(question)}
           onChange={answer}
         />
       </div>
@@ -229,7 +228,6 @@ export function Exam({
         </div>
       ) : null}
 
-      {/* -------------------------------------------------------- moving */}
       <div className="mt-9 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-5">
         <div className="flex items-center gap-2">
           <button
@@ -277,7 +275,6 @@ export function Exam({
         </div>
       </div>
 
-      {/* ------------------------------------------------- hand it in */}
       {confirming ? (
         <div className="mt-6 border-l-2 border-brass pl-4">
           <p className="text-[15px]">
