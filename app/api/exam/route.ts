@@ -1,5 +1,5 @@
 import { getSession } from "@/lib/auth";
-import { fail, failFrom, unauthorized } from "@/lib/api";
+import { fail, failFrom, missingTable, unauthorized } from "@/lib/api";
 import { BANK } from "@/lib/exam/bank";
 
 export const maxDuration = 60;
@@ -44,6 +44,13 @@ export async function POST() {
       .single();
 
     if (error || !data) {
+      if (missingTable(error)) {
+        return fail(
+          "The practice exam has not been set up on the database yet.",
+          503,
+          "It needs one table creating. The SQL is in supabase/migrations/20261202000001_add_practice_attempts.sql.",
+        );
+      }
       return fail(error?.message ?? "Could not start the exam.", 500);
     }
 

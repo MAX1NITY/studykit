@@ -23,3 +23,18 @@ export function failFrom(cause: unknown) {
 }
 
 export const unauthorized = () => fail("You are not signed in.", 401);
+
+/**
+ * Whether a Supabase error means the table simply is not there yet.
+ *
+ * Worth telling apart from a real fault: it has one short fix, and reporting
+ * it as a server error sends somebody debugging the wrong thing.
+ */
+export function missingTable(error: { code?: string; message?: string } | null) {
+  if (!error) return false;
+  return (
+    error.code === "42P01" ||
+    error.code === "PGRST205" ||
+    /does not exist|schema cache/i.test(error.message ?? "")
+  );
+}

@@ -10,7 +10,7 @@
 import assert from "node:assert/strict";
 
 const { BANK, markPaper, presentedPaper } = await import("../lib/exam/bank.ts");
-const { present, interpret } = await import("../lib/exam/select.ts");
+const { present } = await import("../lib/exam/select.ts");
 const { DIAGRAMS } = await import("../lib/exam/diagrams.ts");
 
 // ------------------------------------------------- nothing leaks to the client
