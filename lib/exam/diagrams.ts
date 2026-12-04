@@ -93,9 +93,75 @@ const MOTHERBOARD = `<svg viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/sv
   ${marker(406, 318, "E")}
 </svg>`;
 
+const REAR_IO = `<svg viewBox="0 0 660 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Desktop rear input and output panel with six lettered positions">
+  <rect x="24" y="40" width="612" height="160" ${BOX}/>
+
+  <!-- two stacked rectangular ports, and the networking socket beside them -->
+  <rect x="60" y="70" width="54" height="22" ${BOX}/>
+  <rect x="60" y="104" width="54" height="22" ${BOX}/>
+  ${marker(87, 158, "A")}
+
+  <rect x="150" y="70" width="46" height="40" ${BOX}/>
+  <rect x="166" y="110" width="14" height="10" ${BOX}/>
+  ${marker(173, 158, "B")}
+
+  <!-- the wider tapered video connector -->
+  <path d="M236 76 h74 l-8 26 h-58 z" ${LINE}/>
+  ${marker(273, 158, "C")}
+
+  <!-- video connector with one squared and one chamfered corner -->
+  <path d="M346 76 h64 v26 h-56 l-8 -8 z" ${LINE}/>
+  ${marker(378, 158, "D")}
+
+  <!-- the small oval -->
+  <rect x="452" y="80" width="40" height="16" rx="8" ${BOX}/>
+  ${marker(472, 158, "E")}
+
+  <circle cx="548" cy="88" r="11" ${BOX}/>
+  <circle cx="580" cy="88" r="11" ${BOX}/>
+  <circle cx="612" cy="88" r="11" ${BOX}/>
+  ${marker(580, 158, "F")}
+</svg>`;
+
+const PRINTER_PATH = `<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Laser printer paper path with six lettered positions">
+  <rect x="30" y="30" width="580" height="360" ${BOX}/>
+
+  <!-- the stack of paper at the bottom -->
+  <rect x="80" y="300" width="180" height="54" ${BOX}/>
+  <text x="170" y="332" ${LABEL}>paper</text>
+  ${marker(60, 327, "A")}
+
+  <!-- the roller that lifts the top sheet -->
+  <circle cx="286" cy="292" r="22" ${BOX}/>
+  ${marker(286, 348, "B")}
+
+  <!-- the large cylinder the image is written onto, and the roller beneath it -->
+  <circle cx="330" cy="170" r="52" ${BOX}/>
+  ${marker(330, 92, "C")}
+
+  <circle cx="330" cy="248" r="20" ${BOX}/>
+  ${marker(392, 262, "D")}
+
+  <!-- the heated pair -->
+  <circle cx="470" cy="196" r="24" ${BOX}/>
+  <circle cx="470" cy="248" r="24" ${BOX}/>
+  ${marker(470, 300, "E")}
+
+  <!-- where finished pages land -->
+  <rect x="430" y="70" width="150" height="44" ${BOX}/>
+  ${marker(596, 92, "F")}
+
+  <!-- the route a sheet takes -->
+  <path d="M265 296 H308 q22 0 22 -24 L330 226" ${LINE} stroke-dasharray="5 4"/>
+  <path d="M352 226 H446" ${LINE} stroke-dasharray="5 4"/>
+  <path d="M470 172 V130 q0 -16 16 -16 H505" ${LINE} stroke-dasharray="5 4"/>
+</svg>`;
+
 export const DIAGRAMS: Record<string, string> = {
   "soho-topology": SOHO,
   motherboard: MOTHERBOARD,
+  "rear-io": REAR_IO,
+  "printer-path": PRINTER_PATH,
 };
 
 export function diagram(name: string | null | undefined): string | null {

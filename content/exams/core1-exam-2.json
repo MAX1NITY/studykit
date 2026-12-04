@@ -1,0 +1,1692 @@
+{
+ "id": "core1-exam-2",
+ "title": "Core 1 Practice Exam 2",
+ "exam": "220-1201",
+ "minutes": 90,
+ "questions": [
+  {
+   "id": "e2q001",
+   "kind": "single",
+   "domain": "1.0",
+   "objective": "1.1",
+   "difficulty": 3,
+   "stem": "A technician is asked to add storage to a thin laptop that has no 2.5-inch bay. Which form factor should be specified?",
+   "options": [
+    "External eSATA enclosure",
+    "M.2 NVMe",
+    "3.5-inch SATA",
+    "mSATA in a PCI slot"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "M.2 is the card-style slot used in laptops with no drive bay, and NVMe over PCIe is the fast variant. A 3.5-inch drive is a desktop size, there is no such thing as mSATA in a PCI slot, and an external enclosure is not internal storage."
+  },
+  {
+   "id": "e2q002",
+   "kind": "multiple",
+   "domain": "1.0",
+   "objective": "1.1",
+   "difficulty": 3,
+   "stem": "A user needs to log into a company laptop without typing a password. Which two laptop hardware features support this? (Select TWO.)",
+   "options": [
+    "Smart card reader for parking access",
+    "Fingerprint reader",
+    "Trusted Platform Module",
+    "Infrared facial recognition camera",
+    "Accelerometer"
+   ],
+   "answer_indexes": [
+    1,
+    3
+   ],
+   "explanation": "A fingerprint reader and an infrared camera are both biometric readers that authenticate a user directly. A TPM stores the keys that make such sign-in secure but does not itself read a person, and an accelerometer senses movement."
+  },
+  {
+   "id": "e2q003",
+   "kind": "single",
+   "domain": "1.0",
+   "objective": "1.1",
+   "difficulty": 4,
+   "stem": "After a laptop keyboard replacement, the trackpad no longer responds although the keyboard works. Which is the MOST likely cause?",
+   "options": [
+    "The trackpad driver was removed with the old keyboard",
+    "The battery was not reconnected correctly",
+    "The replacement keyboard is the wrong regional layout",
+    "The trackpad ribbon cable was not reseated in its connector"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "On most laptops the keyboard and trackpad share the same palm-rest assembly, so the trackpad's ribbon is disturbed during a keyboard swap and is easily left unseated. Drivers are not tied to a physical part, layout affects which characters appear, and a battery fault would stop the machine entirely."
+  },
+  {
+   "id": "e2q004",
+   "kind": "single",
+   "domain": "1.0",
+   "objective": "1.1",
+   "difficulty": 2,
+   "stem": "Which laptop component converts the pressure of a finger on the screen into coordinates the operating system can use?",
+   "options": [
+    "Webcam module",
+    "Backlight",
+    "Inverter",
+    "Digitizer"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "The digitizer is the touch-sensing layer bonded to the display. The inverter powers older backlights, the backlight lights the panel, and the webcam captures images."
+  },
+  {
+   "id": "e2q005",
+   "kind": "single",
+   "domain": "1.0",
+   "objective": "1.2",
+   "difficulty": 3,
+   "stem": "A user needs to drive two external monitors and charge from a single port on a laptop that has no Thunderbolt. Which option should the technician recommend?",
+   "options": [
+    "A USB-C docking station that supports DisplayPort Alternate Mode and Power Delivery",
+    "A Bluetooth display adapter for each monitor",
+    "A VGA splitter driven from the laptop's analogue output",
+    "A powered USB-A hub with two HDMI adapters"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "DisplayPort Alternate Mode carries video over USB-C and Power Delivery carries the charging, which together meet the requirement without Thunderbolt. USB-A hubs do not carry native video, a VGA splitter mirrors one analogue signal rather than driving two displays, and Bluetooth has nowhere near the bandwidth for a monitor."
+  },
+  {
+   "id": "e2q006",
+   "kind": "single",
+   "domain": "1.0",
+   "objective": "1.2",
+   "difficulty": 3,
+   "stem": "Which connector is found on current Apple mobile devices that have not moved to USB-C?",
+   "options": [
+    "DisplayPort",
+    "Micro-USB",
+    "Lightning",
+    "Mini-USB"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "Lightning is Apple's proprietary mobile connector. Micro-USB and mini-USB are older generic mobile connectors, and DisplayPort is a desktop video standard."
+  },
+  {
+   "id": "e2q007",
+   "kind": "single",
+   "domain": "1.0",
+   "objective": "1.2",
+   "difficulty": 2,
+   "stem": "Two colleagues want to exchange a contact card by holding their phones back to back. Which technology does this use?",
+   "options": [
+    "Infrared",
+    "NFC",
+    "Wi-Fi Direct with WPS",
+    "Bluetooth pairing with a PIN"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Holding devices within a few centimetres to transfer a small payload is NFC. Bluetooth pairing works across a room and needs setup, infrared needs line of sight and is obsolete on phones, and Wi-Fi Direct is for larger transfers after a negotiation."
+  },
+  {
+   "id": "e2q008",
+   "kind": "single",
+   "domain": "1.0",
+   "objective": "1.2",
+   "difficulty": 3,
+   "stem": "A technician must connect a tablet to a wired network at a trade stand where no wireless is permitted. Which accessory achieves this?",
+   "options": [
+    "A USB-C to HDMI adapter",
+    "A powered USB hub",
+    "A USB-C to Ethernet adapter",
+    "A Bluetooth tethering dongle"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "A USB-C to Ethernet adapter presents a wired network interface to the tablet. HDMI carries video, Bluetooth tethering is still wireless and so is not permitted, and a hub adds ports without adding a network interface."
+  },
+  {
+   "id": "e2q009",
+   "kind": "single",
+   "domain": "1.0",
+   "objective": "1.3",
+   "difficulty": 3,
+   "stem": "A company must be able to erase a lost phone, enforce a passcode and push a required application to it. Which should be deployed?",
+   "options": [
+    "Mobile device management",
+    "A corporate Wi-Fi profile",
+    "A VPN client on each phone",
+    "Two-factor authentication on the mail server"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "MDM is the system that enforces policy, pushes applications and performs remote actions such as a wipe. A Wi-Fi profile only joins a network, two-factor protects an account rather than a device, and a VPN secures traffic."
+  },
+  {
+   "id": "e2q010",
+   "kind": "single",
+   "domain": "1.0",
+   "objective": "1.3",
+   "difficulty": 4,
+   "stem": "A user's phone shows the correct contacts and calendar on the device but none of the changes are appearing on their laptop. Both use the same account. Which should the technician check FIRST?",
+   "options": [
+    "Whether the laptop is on the same wireless network",
+    "Whether the phone's screen lock is set",
+    "Whether the phone has sufficient free storage",
+    "Whether synchronisation is enabled for those data types on the phone's account settings"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Changes appearing locally but not propagating means the sync for those categories is switched off, which is per data type on most platforms. Devices do not have to share a network to sync through a cloud account, and a screen lock does not affect it."
+  },
+  {
+   "id": "e2q011",
+   "kind": "multiple",
+   "domain": "1.0",
+   "objective": "1.3",
+   "difficulty": 3,
+   "stem": "Which two ports must a technician configure for a mail client to retrieve and send mail over encrypted connections? (Select TWO.)",
+   "options": [
+    "143 for IMAP without encryption",
+    "993 for IMAP over TLS",
+    "110 for POP3",
+    "465 or 587 for SMTP submission",
+    "23 for the mail console"
+   ],
+   "answer_indexes": [
+    1,
+    3
+   ],
+   "explanation": "993 is IMAP wrapped in TLS and 465 or 587 carry authenticated SMTP submission. 110 and 143 are the unencrypted variants and so fail the requirement, and port 23 is Telnet."
+  },
+  {
+   "id": "e2q012",
+   "kind": "single",
+   "domain": "1.0",
+   "objective": "1.3",
+   "difficulty": 3,
+   "stem": "A field worker's phone frequently falls back to a slower cellular connection inside a client's building. Which is the MOST likely explanation?",
+   "options": [
+    "Building materials are attenuating the higher-frequency signal",
+    "The phone's screen brightness is too high",
+    "The SIM card has expired",
+    "The phone's storage is nearly full"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "Higher-frequency cellular bands carry more data but penetrate concrete and metal poorly, so a phone indoors drops to a lower band that reaches further. Storage, SIM age and brightness have no bearing on which band is used."
+  },
+  {
+   "id": "e2q013",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.1",
+   "difficulty": 3,
+   "stem": "A technician must permit an unencrypted directory lookup from an application server to a domain controller. Which port should be opened?",
+   "options": [
+    "161",
+    "389",
+    "445",
+    "636"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "LDAP uses port 389, and 636 is the TLS-wrapped version, which the question excludes by saying unencrypted. Port 445 is SMB file sharing and 161 is SNMP."
+  },
+  {
+   "id": "e2q014",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.1",
+   "difficulty": 3,
+   "stem": "A monitoring platform must collect device statistics from switches and routers. Which protocol and port is normally used?",
+   "options": [
+    "SNMP on 161",
+    "SMTP on 25",
+    "Syslog on 514",
+    "NetBIOS on 139"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "SNMP polls devices for statistics on port 161, with traps arriving on 162. Syslog receives log messages rather than polling for counters, NetBIOS is legacy Windows naming, and SMTP carries mail."
+  },
+  {
+   "id": "e2q015",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.1",
+   "difficulty": 2,
+   "stem": "Which port must be open for a workstation to copy files from a Windows file share?",
+   "options": [
+    "53",
+    "21",
+    "445",
+    "3389"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "SMB uses port 445 for Windows file sharing. Port 21 is FTP, 3389 is remote desktop and 53 is DNS."
+  },
+  {
+   "id": "e2q016",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.2",
+   "difficulty": 3,
+   "stem": "An office needs to add twelve wired desks but the switch has no free ports. Which device should be added?",
+   "options": [
+    "A router between the new desks and the old ones",
+    "A patch panel with twelve ports",
+    "A switch uplinked to the existing switch",
+    "A firewall with twelve interfaces"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "Another switch uplinked to the first extends the same network with more ports. A router would split the desks onto a separate network for no reason, a firewall filters traffic rather than providing access ports, and a patch panel is a passive termination point, not a source of connectivity."
+  },
+  {
+   "id": "e2q017",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.2",
+   "difficulty": 3,
+   "stem": "Which device would a technician install so that incoming requests to a busy web application are spread across several identical servers?",
+   "options": [
+    "Load balancer",
+    "Proxy server",
+    "Network tap",
+    "Spam gateway"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "A load balancer distributes inbound connections across a pool of servers. A proxy brokers outbound client requests, a tap copies traffic for monitoring, and a spam gateway filters mail."
+  },
+  {
+   "id": "e2q018",
+   "kind": "multiple",
+   "domain": "2.0",
+   "objective": "2.3",
+   "difficulty": 3,
+   "stem": "A technician is choosing a wireless standard for a warehouse with many simultaneous clients. Which two features of 802.11ax directly help in that environment? (Select TWO.)",
+   "options": [
+    "A maximum of one spatial stream",
+    "WEP encryption support",
+    "Target wake time, which schedules when devices transmit",
+    "OFDMA, which lets one transmission carry data for several clients",
+    "Operation limited to the 2.4 GHz band"
+   ],
+   "answer_indexes": [
+    2,
+    3
+   ],
+   "explanation": "OFDMA and target wake time are the two 802.11ax features aimed squarely at dense client counts, by sharing a transmission and scheduling airtime. 802.11ax works on both common bands and supports multiple streams, and WEP is obsolete and not a benefit."
+  },
+  {
+   "id": "e2q019",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.3",
+   "difficulty": 3,
+   "stem": "A warehouse must track pallets passing through a doorway at a range of several metres without line of sight. Which technology is appropriate?",
+   "options": [
+    "Bluetooth pairing",
+    "RFID",
+    "NFC",
+    "Infrared"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "RFID reads tags at metres rather than centimetres, which is what a doorway portal needs. NFC requires near contact, infrared needs line of sight, and Bluetooth pairing is a per-device negotiation unsuited to pallets passing through."
+  },
+  {
+   "id": "e2q020",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.4",
+   "difficulty": 3,
+   "stem": "A technician needs every workstation to receive the same address each time it connects, without configuring each machine by hand. Which should be used?",
+   "options": [
+    "APIPA",
+    "DHCP reservations tied to each MAC address",
+    "A shortened DHCP lease time",
+    "Static addressing entered at each workstation"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "A reservation binds an address to a hardware address, so the client still uses DHCP but always gets the same lease, and it is all configured centrally. Static entry is the by-hand method the question rules out, lease time does not fix which address is issued, and APIPA is the self-assignment that happens when DHCP fails."
+  },
+  {
+   "id": "e2q021",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.4",
+   "difficulty": 4,
+   "stem": "Mail sent from a company's domain is being rejected as forged by recipient servers. Which DNS record type should the technician verify FIRST?",
+   "options": [
+    "CNAME, aliasing the mail hostname",
+    "MX, pointing at the mail servers",
+    "TXT, holding the SPF policy",
+    "A, resolving the web server"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "SPF is published as a TXT record naming the hosts allowed to send for the domain, and a missing or wrong one is why receivers treat mail as forged. MX governs where inbound mail goes rather than whether outbound is trusted, and A and CNAME records are plain name resolution."
+  },
+  {
+   "id": "e2q022",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.4",
+   "difficulty": 3,
+   "stem": "A workstation is configured with address 192.168.1.40 and mask 255.255.255.0, and a gateway of 192.168.2.1. The user cannot reach anything outside the local network. Which is the cause?",
+   "options": [
+    "The address is in a public range",
+    "The gateway is not on the workstation's own subnet",
+    "DNS has not been configured",
+    "The subnet mask is too small for the network"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "With a /24 mask the workstation's network is 192.168.1.0, so a gateway at 192.168.2.1 is not reachable and traffic has nowhere to go. The address is private and the mask is ordinary; a DNS problem would still allow connections by address."
+  },
+  {
+   "id": "e2q023",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.5",
+   "difficulty": 3,
+   "stem": "A branch office must reach head office resources securely across the public internet. Which should be configured?",
+   "options": [
+    "A VLAN spanning both sites",
+    "A VPN between the sites",
+    "Port forwarding on each router",
+    "A second DNS server at the branch"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "A VPN builds an encrypted tunnel across the public internet, which is the requirement. A VLAN is a segment within a local switched network, port forwarding exposes individual services without encrypting them, and a DNS server only resolves names."
+  },
+  {
+   "id": "e2q024",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.5",
+   "difficulty": 3,
+   "stem": "A technician wants to keep guest wireless traffic off the network carrying payment terminals, using the existing switches. Which should be configured?",
+   "options": [
+    "A longer wireless passphrase for guests",
+    "MAC address filtering on the guest network",
+    "Separate VLANs for guest and payment traffic",
+    "A second DHCP scope on the same VLAN"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "VLANs separate traffic at layer two so the two groups cannot reach each other even on shared switches. A passphrase controls who joins, a second scope on one VLAN still shares the same broadcast domain, and MAC filtering is easily defeated and does not segment anything."
+  },
+  {
+   "id": "e2q025",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.6",
+   "difficulty": 3,
+   "stem": "After replacing a SOHO router, wired clients work but no device can resolve names. The router's WAN link is up. Which setting should the technician check?",
+   "options": [
+    "The router's firmware version",
+    "The DNS servers handed out in the router's DHCP scope",
+    "The router's wireless channel",
+    "The WAN connection type"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Clients can reach the network but not resolve names, which points at the DNS addresses being issued with the lease. The wireless channel would not affect wired clients, and a working WAN link rules out the connection type."
+  },
+  {
+   "id": "e2q026",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.6",
+   "difficulty": 3,
+   "stem": "A technician must stop devices on the guest wireless network from reaching each other while still allowing internet access. Which setting should be enabled?",
+   "options": [
+    "Universal Plug and Play",
+    "Client isolation",
+    "MAC address cloning",
+    "Port forwarding"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Client isolation stops wireless clients on the same network talking to one another while leaving the route out intact. Port forwarding exposes internal services, UPnP lets applications open ports, and MAC cloning changes the WAN interface's identity."
+  },
+  {
+   "id": "e2q027",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.7",
+   "difficulty": 3,
+   "stem": "A customer in a rural area has no cable or fibre service and needs an always-on connection. The nearest provider offers a service that uses a dish pointed at a tower a few kilometres away. Which connection type is this?",
+   "options": [
+    "Digital subscriber line",
+    "Fixed wireless from a wireless internet service provider",
+    "Passive optical network",
+    "Geostationary satellite"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "A dish aimed at a nearby ground tower is fixed wireless from a WISP. Satellite points at the sky and adds large latency, DSL runs over telephone copper, and a passive optical network is fibre."
+  },
+  {
+   "id": "e2q028",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.7",
+   "difficulty": 2,
+   "stem": "Which internet connection type delivers service over the same copper pair as a landline telephone?",
+   "options": [
+    "Cellular",
+    "Fibre to the premises",
+    "Cable",
+    "DSL"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "DSL shares the telephone pair, which is why a filter is fitted to the phone. Cable uses coaxial, fibre uses glass, and cellular is radio."
+  },
+  {
+   "id": "e2q029",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.8",
+   "difficulty": 3,
+   "stem": "A technician suspects a network port on a wall plate is dead. Which tool confirms the port can send and receive without involving another machine?",
+   "options": [
+    "Wi-Fi analyser",
+    "Loopback plug",
+    "Crimper",
+    "Toner probe"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "A loopback plug feeds a port's transmit pins back into its receive pins, so the port tests itself. A toner traces a cable, a crimper terminates one, and a Wi-Fi analyser deals with radio."
+  },
+  {
+   "id": "e2q030",
+   "kind": "multiple",
+   "domain": "2.0",
+   "objective": "2.8",
+   "difficulty": 3,
+   "stem": "A technician is terminating cable into a patch panel and fitting plugs to patch leads. Which two tools are required? (Select TWO.)",
+   "options": [
+    "Multimeter",
+    "Punchdown tool",
+    "Crimper",
+    "Tone generator",
+    "Loopback plug"
+   ],
+   "answer_indexes": [
+    1,
+    2
+   ],
+   "explanation": "A punchdown tool seats conductors into the insulation displacement contacts of a panel or keystone, and a crimper attaches plugs to patch leads. The others test or trace rather than terminate."
+  },
+  {
+   "id": "e2q031",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.8",
+   "difficulty": 4,
+   "stem": "A newly terminated cable passes a continuity test but the link negotiates at 100 Mbps instead of gigabit. Which fault does this MOST suggest?",
+   "options": [
+    "A faulty loopback plug",
+    "The wrong category of patch panel",
+    "A split pair or two conductors terminated in the wrong order",
+    "A cable longer than 100 metres"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "Gigabit uses all four pairs, so a miswire that still shows continuity end to end can leave the link falling back to 100 Mbps, which needs only two pairs. An over-length run usually fails outright, and a loopback plug is not part of a live link."
+  },
+  {
+   "id": "e2q032",
+   "kind": "ordering",
+   "domain": "2.0",
+   "objective": "2.6",
+   "difficulty": 3,
+   "stem": "Place the steps for bringing a new SOHO router into service securely in the correct order, from first to last.",
+   "steps": [
+    "Connect to the router over a wired port rather than over its default wireless network",
+    "Change the default administrator account password",
+    "Apply the current firmware update",
+    "Set the wireless network name and choose WPA3 with a long passphrase",
+    "Configure the DHCP range and the DNS servers handed to clients",
+    "Disable remote administration from the WAN interface and save the configuration"
+   ],
+   "explanation": "The administrator password is changed before anything else is exposed, and firmware is applied early because an update can reset other settings. Wireless security is configured before clients are invited on, and WAN-side administration is closed off last, once the configuration is final."
+  },
+  {
+   "id": "e2q033",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.2",
+   "difficulty": 3,
+   "stem": "Which device converts the provider's coaxial cable service into Ethernet for a home network?",
+   "options": [
+    "Cable modem",
+    "Optical network terminal",
+    "Wireless repeater",
+    "Managed switch"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "A cable modem terminates a coaxial service. An ONT terminates fibre, a switch distributes an existing network, and a repeater extends wireless coverage."
+  },
+  {
+   "id": "e2q034",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.1",
+   "difficulty": 3,
+   "stem": "A user reports that their monitor shows a slightly soft, smeared image and lettering is not crisp, although the resolution is set correctly. The monitor is connected with a 15-pin analogue cable. Which change is MOST likely to help?",
+   "options": [
+    "Increase the display scaling",
+    "Connect using HDMI or DisplayPort instead",
+    "Lower the refresh rate",
+    "Replace the monitor's backlight"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "A 15-pin VGA connection is analogue, and converting the signal twice is what softens fine detail. A digital connection removes that conversion. Refresh rate, backlight and scaling do not cause analogue smearing."
+  },
+  {
+   "id": "e2q035",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.1",
+   "difficulty": 2,
+   "stem": "Which display technology lights each pixel individually so that black areas emit no light at all?",
+   "options": [
+    "IPS LCD",
+    "Plasma-backlit LCD",
+    "OLED",
+    "TN LCD"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "OLED pixels emit their own light and switch off entirely for black. Every LCD variant relies on a backlight behind the panel, so black is only as dark as the panel can mask."
+  },
+  {
+   "id": "e2q036",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.2",
+   "difficulty": 3,
+   "stem": "Which cable standard should be specified for a 40-metre run that must support 10 Gbps Ethernet with the best protection against crosstalk?",
+   "options": [
+    "Cat 3",
+    "Cat 6a",
+    "Cat 5e",
+    "RG-59 coaxial"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Cat 6a is specified for 10 Gbps to 100 metres and adds crosstalk protection over Cat 6. Cat 5e tops out at 1 Gbps for general use, Cat 3 is telephone-grade, and RG-59 is a coaxial type not used for Ethernet."
+  },
+  {
+   "id": "e2q037",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.2",
+   "difficulty": 3,
+   "stem": "A technician must connect an internal 3.5-inch mechanical drive to a desktop motherboard. Which two connectors does the drive require?",
+   "options": [
+    "A SATA data cable and a Molex to USB adapter",
+    "An IDE ribbon and a 24-pin connector",
+    "An M.2 slot and a Molex connector",
+    "A SATA data cable and a SATA power connector"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "A modern internal drive takes a SATA data cable to the board and a SATA power lead from the supply. Molex is the older four-pin power connector and is not a USB adapter, IDE ribbons belong to obsolete drives, and M.2 is a card slot that takes no separate power."
+  },
+  {
+   "id": "e2q038",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.3",
+   "difficulty": 3,
+   "stem": "A workstation supports DDR5 memory. A technician has DDR4 modules of the correct capacity available. What will happen if they are fitted?",
+   "options": [
+    "They will fit but only one module will be recognised",
+    "They will not fit, because the notch position differs between generations",
+    "They will fit and run at the lower DDR4 speed",
+    "They will fit and run after a firmware update"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Each DDR generation places the keying notch differently precisely so an incompatible module cannot be seated. No firmware update makes a board accept a different memory generation."
+  },
+  {
+   "id": "e2q039",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.3",
+   "difficulty": 3,
+   "stem": "A user complains that a machine with 8 GB of memory becomes very slow when several large applications are open, and the drive light stays on constantly. Which explains this?",
+   "options": [
+    "The drive is failing and retrying reads",
+    "The graphics card has insufficient video memory",
+    "The system is paging heavily to disk because physical memory is exhausted",
+    "The processor is thermally throttling"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "Constant drive activity under memory pressure is paging: the system is moving pages between memory and the page file. Thermal throttling slows the processor without heavy disk activity, a failing drive would show errors rather than tracking workload, and video memory affects graphics rather than general multitasking."
+  },
+  {
+   "id": "e2q040",
+   "kind": "multiple",
+   "domain": "3.0",
+   "objective": "3.4",
+   "difficulty": 3,
+   "stem": "A technician is building an array for a video editing workstation that needs maximum read and write speed and holds no irreplaceable data. Which two statements apply to the appropriate RAID level? (Select TWO.)",
+   "options": [
+    "Losing any single drive loses the whole array",
+    "Capacity is halved by mirroring",
+    "RAID 0 stripes data across the drives for speed",
+    "A minimum of three drives is required",
+    "Parity is written across all members"
+   ],
+   "answer_indexes": [
+    0,
+    2
+   ],
+   "explanation": "RAID 0 stripes for speed and has no redundancy, so one failure takes everything. It needs only two drives, writes no parity, and loses no capacity to mirroring, which is exactly why it suits data that can be recreated."
+  },
+  {
+   "id": "e2q041",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.4",
+   "difficulty": 3,
+   "stem": "Which storage interface allows a drive to be connected and disconnected externally while the system is running, using a SATA-compatible signal?",
+   "options": [
+    "PCIe x4",
+    "PATA",
+    "mSATA",
+    "eSATA"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "eSATA is the external variant of SATA, built for hot connection outside the chassis. mSATA is an internal card format, PATA is the obsolete ribbon interface, and PCIe x4 is an internal expansion slot."
+  },
+  {
+   "id": "e2q042",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.5",
+   "difficulty": 3,
+   "stem": "A technician is fitting a processor into a socket where the pins are on the motherboard rather than on the chip. Which socket type is this?",
+   "options": [
+    "LGA",
+    "BGA",
+    "ZIF ribbon",
+    "PGA"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "In a land grid array the pins are in the socket and the processor presents flat contacts. A pin grid array puts the pins on the chip, a ball grid array is soldered permanently, and ZIF describes the lever mechanism rather than a contact type."
+  },
+  {
+   "id": "e2q043",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.5",
+   "difficulty": 4,
+   "stem": "After installing a second graphics card in the lower slot, a technician finds the first card has dropped from sixteen lanes to eight. Which explains this?",
+   "options": [
+    "The chipset divides a fixed number of processor lanes between the populated slots",
+    "The power supply cannot deliver enough current for sixteen lanes",
+    "The slots must be populated in reverse order",
+    "The second card is faulty and is holding the bus at a lower speed"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "A processor offers a fixed number of PCIe lanes, and boards split them when a second slot is populated, commonly eight and eight. This is normal behaviour rather than a fault, and lane allocation is unrelated to the power supply."
+  },
+  {
+   "id": "e2q044",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.6",
+   "difficulty": 3,
+   "stem": "Which power supply characteristic allows a technician to fit only the cables a build actually uses?",
+   "options": [
+    "A dual-rail twelve volt design",
+    "Modular cabling",
+    "An 80 Plus efficiency rating",
+    "Active power factor correction"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "A modular supply has detachable cables, so unused leads stay out of the case. Power factor correction and efficiency ratings describe how the supply draws and converts power, and rail design describes how current is distributed."
+  },
+  {
+   "id": "e2q045",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.6",
+   "difficulty": 3,
+   "stem": "A technician is connecting a modern graphics card that requires a single 12VHPWR connector. The power supply has only 8-pin PCIe connectors. What is the correct action?",
+   "options": [
+    "Use a Molex to 12VHPWR adapter",
+    "Use the adapter supplied with the card, connecting the number of 8-pin leads it specifies",
+    "Connect the card using the 24-pin motherboard connector",
+    "Connect one 8-pin lead and leave the rest unconnected"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Cards ship with an adapter that combines the required number of 8-pin leads, and using fewer than specified risks overloading them. Molex cannot carry that current, and the 24-pin connector powers the board."
+  },
+  {
+   "id": "e2q046",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.7",
+   "difficulty": 3,
+   "stem": "An office wants staff to send jobs to a printer from their own laptops over the network without installing a print server. Which should be configured?",
+   "options": [
+    "A direct crossover cable to each laptop in turn",
+    "A Bluetooth pairing with each laptop",
+    "A USB cable to the nearest desktop with sharing enabled",
+    "The printer's own network interface with an address and a shared queue"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "A network-attached printer with its own address accepts jobs from any client without a server in between. Sharing from a desktop makes that machine a dependency, Bluetooth is impractical for an office printer, and crossover cables connect two devices at a time."
+  },
+  {
+   "id": "e2q047",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.7",
+   "difficulty": 3,
+   "stem": "Which printer type uses heated pins pressing an inked ribbon onto paper and is still used for multi-part carbon forms?",
+   "options": [
+    "Laser",
+    "Impact",
+    "Thermal",
+    "Inkjet"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Impact printers strike the page through a ribbon, which is what transfers through carbon copies. Thermal, inkjet and laser printers all mark only the top sheet."
+  },
+  {
+   "id": "e2q048",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.8",
+   "difficulty": 3,
+   "stem": "An inkjet printer produces output with horizontal banding and missing colours. Which maintenance step should be tried FIRST?",
+   "options": [
+    "Replace the fuser assembly",
+    "Replace the pickup rollers",
+    "Run the printer's nozzle clean and alignment routine",
+    "Replace the imaging drum"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "Banding and dropped colours on an inkjet are blocked nozzles, which the built-in cleaning cycle is designed to clear. Fusers and drums belong to laser printers, and rollers affect feeding rather than image quality."
+  },
+  {
+   "id": "e2q049",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.8",
+   "difficulty": 3,
+   "stem": "A 3D printer using fused deposition produces parts whose layers separate easily when flexed. Which adjustment is MOST likely to help?",
+   "options": [
+    "Raise the extrusion temperature so layers bond to each other",
+    "Lower the bed temperature",
+    "Reduce the filament diameter setting",
+    "Increase the print speed"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "Weak layer adhesion in filament printing is usually too low an extrusion temperature, so each layer cools before it fuses to the one below. Cooling the bed and printing faster both worsen adhesion, and the diameter setting changes how much material is pushed rather than how well it bonds."
+  },
+  {
+   "id": "e2q050",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.3",
+   "difficulty": 2,
+   "stem": "Which memory characteristic allows a server to continue running correctly when a single bit in a module changes state unexpectedly?",
+   "options": [
+    "Error correcting code",
+    "Dual channel operation",
+    "Heat spreaders",
+    "Low CAS latency"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "ECC detects and corrects single-bit errors in place. Channel configuration and latency affect performance, and heat spreaders manage temperature."
+  },
+  {
+   "id": "e2q051",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.5",
+   "difficulty": 3,
+   "stem": "A technician needs to clear a forgotten firmware password on a desktop. Which action is normally effective?",
+   "options": [
+    "Update the graphics driver",
+    "Replace the storage drive",
+    "Reinstall the operating system",
+    "Remove the CMOS battery or move the clear jumper on the board"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Firmware settings and their password live in battery-backed memory, so removing the battery or shorting the clear jumper resets them. Nothing done to the operating system or a drive affects firmware configuration."
+  },
+  {
+   "id": "e2q052",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.6",
+   "difficulty": 3,
+   "stem": "A technician measures a desktop power supply and finds the 12 V rail reading 10.6 V under load. What should be concluded?",
+   "options": [
+    "The measurement should be taken with the system off",
+    "The supply is out of tolerance and should be replaced",
+    "This is normal because rails drop under load",
+    "The motherboard is drawing too little current"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Rails are specified to hold within a few percent, so 10.6 V on a 12 V rail is well outside tolerance and causes instability. Measuring with the system off would not load the supply and so would tell you nothing useful."
+  },
+  {
+   "id": "e2q053",
+   "kind": "matching",
+   "domain": "3.0",
+   "objective": "3.2",
+   "difficulty": 3,
+   "stem": "A technician is labelling a box of cables. Match each connector to what it is normally used for.",
+   "pairs": [
+    {
+     "left": "RJ45",
+     "right": "Ethernet networking"
+    },
+    {
+     "left": "RJ11",
+     "right": "Telephone and DSL"
+    },
+    {
+     "left": "F-type",
+     "right": "Coaxial cable television and cable modems"
+    },
+    {
+     "left": "LC",
+     "right": "Fibre optic networking"
+    },
+    {
+     "left": "DB9",
+     "right": "Legacy serial console"
+    },
+    {
+     "left": "Molex",
+     "right": "Internal drive and fan power"
+    }
+   ],
+   "explanation": "These six come up repeatedly. The one most often confused is RJ11 against RJ45: the telephone connector is narrower, with four or six positions rather than eight."
+  },
+  {
+   "id": "e2q054",
+   "kind": "diagram",
+   "domain": "3.0",
+   "objective": "3.2",
+   "difficulty": 3,
+   "stem": "The rear input and output panel of a desktop computer is shown below. Identify the port at each lettered position.",
+   "diagram": "rear-io",
+   "pairs": [
+    {
+     "left": "A",
+     "right": "USB Type-A"
+    },
+    {
+     "left": "B",
+     "right": "RJ45 Ethernet"
+    },
+    {
+     "left": "C",
+     "right": "HDMI"
+    },
+    {
+     "left": "D",
+     "right": "DisplayPort"
+    },
+    {
+     "left": "E",
+     "right": "USB Type-C"
+    },
+    {
+     "left": "F",
+     "right": "3.5 mm audio jacks"
+    }
+   ],
+   "explanation": "The rectangular USB Type-A ports and the eight-position RJ45 socket sit together on the upper row; HDMI is the wider tapered video connector and DisplayPort the one with a squared corner; USB Type-C is the small oval; and the round 3.5 mm jacks are the audio cluster."
+  },
+  {
+   "id": "e2q055",
+   "kind": "diagram",
+   "domain": "3.0",
+   "objective": "3.8",
+   "difficulty": 4,
+   "stem": "The paper path of a laser printer is shown below. Identify the component at each lettered position.",
+   "diagram": "printer-path",
+   "pairs": [
+    {
+     "left": "A",
+     "right": "Paper tray"
+    },
+    {
+     "left": "B",
+     "right": "Pickup roller"
+    },
+    {
+     "left": "C",
+     "right": "Imaging drum"
+    },
+    {
+     "left": "D",
+     "right": "Transfer roller"
+    },
+    {
+     "left": "E",
+     "right": "Fuser assembly"
+    },
+    {
+     "left": "F",
+     "right": "Output tray"
+    }
+   ],
+   "explanation": "Paper is lifted from the tray by the pickup roller, passes between the imaging drum and the transfer roller where toner is moved onto the page, then through the heated fuser that bonds it, and out to the tray. Knowing this order is what turns a symptom into a component: toner that rubs off never reached the fuser, and a repeating mark belongs to one of the rollers."
+  },
+  {
+   "id": "e2q056",
+   "kind": "single",
+   "domain": "4.0",
+   "objective": "4.1",
+   "difficulty": 3,
+   "stem": "A developer needs to run an operating system built for a different processor architecture on their workstation. Which technology is required?",
+   "options": [
+    "A container runtime",
+    "An emulator",
+    "A virtual private network",
+    "A type 1 hypervisor"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Emulation reproduces a different instruction set in software, which is what running another architecture requires. A hypervisor partitions hardware of the same architecture, containers share the host kernel entirely, and a VPN is unrelated."
+  },
+  {
+   "id": "e2q057",
+   "kind": "single",
+   "domain": "4.0",
+   "objective": "4.1",
+   "difficulty": 3,
+   "stem": "A technician wants to test an application on three operating systems using one desktop, keeping each installation separate and able to be rolled back. Which approach is MOST appropriate?",
+   "options": [
+    "A single machine reimaged between tests",
+    "Three partitions with a boot menu",
+    "One installation with three user accounts",
+    "Three virtual machines with snapshots on a type 2 hypervisor"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Virtual machines give isolation and snapshots make rollback immediate, and a type 2 hypervisor runs on the existing desktop. Multi-boot allows only one system at a time with no rollback, separate accounts share one operating system, and reimaging is slow and destroys the previous test."
+  },
+  {
+   "id": "e2q058",
+   "kind": "multiple",
+   "domain": "4.0",
+   "objective": "4.1",
+   "difficulty": 4,
+   "stem": "A virtual machine used to analyse untrusted files must not be able to affect anything else. Which two configuration choices support this? (Select TWO.)",
+   "options": [
+    "Install the guest additions or integration tools",
+    "Allocate the maximum available memory",
+    "Disconnect the virtual network adapter",
+    "Disable shared folders between host and guest",
+    "Give the guest direct access to a physical drive"
+   ],
+   "answer_indexes": [
+    2,
+    3
+   ],
+   "explanation": "Removing the network and any shared folders closes the two obvious routes out of the guest. More memory changes nothing about isolation, integration tools deliberately open channels between host and guest, and direct physical drive access hands the guest real hardware."
+  },
+  {
+   "id": "e2q059",
+   "kind": "single",
+   "domain": "4.0",
+   "objective": "4.1",
+   "difficulty": 3,
+   "stem": "A hypervisor host has 64 GB of memory. Virtual machines totalling 72 GB of assigned memory are powered on and the host begins swapping heavily. Which term describes the configuration?",
+   "options": [
+    "Thin provisioning of storage",
+    "Dual channel population",
+    "Memory overcommitment",
+    "Resource pooling across hosts"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "Assigning guests more memory than the host physically has is overcommitment, and the host pays for it in swapping once the guests actually use it. Thin provisioning is the equivalent idea applied to disk, not memory."
+  },
+  {
+   "id": "e2q060",
+   "kind": "single",
+   "domain": "4.0",
+   "objective": "4.1",
+   "difficulty": 3,
+   "stem": "Which deployment places each user's desktop on central servers and delivers only the screen image to a lightweight endpoint?",
+   "options": [
+    "Virtual desktop infrastructure",
+    "Application streaming to local installs",
+    "Dual booting on shared workstations",
+    "A type 2 hypervisor on every laptop"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "VDI runs the desktops centrally and sends the display to the endpoint. The other options all place the running workload back on the device in front of the user."
+  },
+  {
+   "id": "e2q061",
+   "kind": "single",
+   "domain": "4.0",
+   "objective": "4.2",
+   "difficulty": 3,
+   "stem": "An organisation wants to rent virtual servers and manage the operating systems and applications on them itself, without owning hardware. Which model is this?",
+   "options": [
+    "Software as a Service",
+    "Desktop as a Service",
+    "Infrastructure as a Service",
+    "Platform as a Service"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "IaaS rents the virtual hardware and leaves the customer responsible for everything above it, which is what managing the operating systems describes. PaaS removes that responsibility, SaaS delivers finished applications, and DaaS delivers desktops."
+  },
+  {
+   "id": "e2q062",
+   "kind": "single",
+   "domain": "4.0",
+   "objective": "4.2",
+   "difficulty": 3,
+   "stem": "A service is designed so that it keeps running when an entire data centre goes offline. Which cloud characteristic does this describe?",
+   "options": [
+    "High availability",
+    "Metered utilisation",
+    "Shared responsibility",
+    "Thin provisioning"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "High availability is the property of surviving a component or site failure without the service stopping. Metered utilisation is billing by use, thin provisioning is allocating storage on demand, and shared responsibility describes who secures what."
+  },
+  {
+   "id": "e2q063",
+   "kind": "single",
+   "domain": "4.0",
+   "objective": "4.2",
+   "difficulty": 3,
+   "stem": "A user edits a document on a laptop and later opens the same file on a phone with the edits already applied, without sending it anywhere. Which cloud feature is being used?",
+   "options": [
+    "Load balancing",
+    "Virtual desktop infrastructure",
+    "File synchronisation",
+    "Metered utilisation"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "Synchronisation keeps one copy consistent across devices through the provider's storage. The other three describe billing, traffic distribution and remote desktops."
+  },
+  {
+   "id": "e2q064",
+   "kind": "single",
+   "domain": "4.0",
+   "objective": "4.2",
+   "difficulty": 4,
+   "stem": "A finance team wants a cloud arrangement where the hardware is not shared with any other customer, for regulatory reasons, but they do not want to run the data centre themselves. Which option meets this?",
+   "options": [
+    "A hybrid cloud with public storage",
+    "A single-tenant private cloud hosted by a provider",
+    "A community cloud shared with other finance firms",
+    "A public cloud with a stronger service level agreement"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "A hosted private cloud dedicates the infrastructure to one customer while the provider still operates it. A stronger agreement does not make public infrastructure single-tenant, a community cloud is shared by definition, and a hybrid still includes public components."
+  },
+  {
+   "id": "e2q065",
+   "kind": "single",
+   "domain": "4.0",
+   "objective": "4.2",
+   "difficulty": 3,
+   "stem": "Which characteristic describes a cloud service adding capacity automatically within minutes as demand rises, then releasing it?",
+   "options": [
+    "Resource pooling",
+    "High availability",
+    "Measured service",
+    "Rapid elasticity"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Elasticity is capacity following demand in both directions. Availability is about surviving failure, pooling is about serving many customers from shared infrastructure, and measured service is about billing for what is used."
+  },
+  {
+   "id": "e2q066",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.1",
+   "difficulty": 3,
+   "stem": "A desktop shuts down a few seconds after being switched on, every time. Which should the technician check FIRST?",
+   "options": [
+    "Whether the operating system needs reinstalling",
+    "Whether the drive is formatted correctly",
+    "Whether the monitor cable is seated",
+    "Whether the CPU cooler is seated and its fan is spinning"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "A shutdown within seconds of power-on is thermal protection acting almost immediately, which points at a cooler that is not making contact or a fan that is not turning. Nothing involving the operating system or the display runs in that time."
+  },
+  {
+   "id": "e2q067",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.1",
+   "difficulty": 3,
+   "stem": "A workstation that has run reliably for two years now shows a different stop error each time it crashes, at unpredictable intervals. Which is the MOST likely cause?",
+   "options": [
+    "A corrupted application",
+    "Failing memory",
+    "An incorrect display resolution",
+    "A full recycle bin"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Varying stop errors at random times is the classic signature of failing memory, because whatever happens to occupy the bad region is what breaks. A single corrupted application would fail consistently in one place."
+  },
+  {
+   "id": "e2q068",
+   "kind": "multiple",
+   "domain": "5.0",
+   "objective": "5.1",
+   "difficulty": 3,
+   "stem": "A technician suspects a desktop's power supply is failing. Which two observations support that diagnosis? (Select TWO.)",
+   "options": [
+    "There is a faint burning smell near the rear of the case",
+    "The monitor is set to the wrong input",
+    "The system restarts under heavy load but is stable when idle",
+    "The desktop icons are arranged differently"
+   ],
+   "answer_indexes": [
+    0,
+    2
+   ],
+   "explanation": "Instability that appears only under load points at a supply that cannot hold its rails when demand rises, and a burning smell at the rear is where the supply sits. Icon arrangement and monitor input are unrelated to power."
+  },
+  {
+   "id": "e2q069",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.1",
+   "difficulty": 4,
+   "stem": "After adding a second memory module, a workstation will not post and gives no video. Removing the new module restores normal operation. What should the technician do NEXT?",
+   "options": [
+    "Reinstall the operating system",
+    "Update the graphics driver",
+    "Check the module against the board's supported speeds and populate the specified slots",
+    "Replace the power supply with a higher-wattage model"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "The machine works without the module and fails with it, so the module or its placement is the variable. Boards are particular about which slots to fill and which speeds and ranks are supported. Nothing beyond the memory has changed, so replacing other parts is guesswork."
+  },
+  {
+   "id": "e2q070",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.1",
+   "difficulty": 3,
+   "stem": "A technician notices that a desktop's clock runs several hours slow each day, and firmware settings are retained correctly. Which is the MOST likely cause?",
+   "options": [
+    "Time synchronisation is misconfigured or blocked in the operating system",
+    "The motherboard has failed",
+    "The CMOS battery has failed",
+    "The power supply is undersized"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "Firmware settings being retained shows the battery is fine, which moves the fault to the operating system's own timekeeping and its time source. A dead battery loses settings as well as the clock."
+  },
+  {
+   "id": "e2q071",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.2",
+   "difficulty": 3,
+   "stem": "A solid state drive reports a rapidly falling health percentage in its monitoring data, although the system still works. What should the technician do?",
+   "options": [
+    "Reformat the drive to reset the health counter",
+    "Disable the monitoring warnings",
+    "Back up the data and plan replacement of the drive",
+    "Defragment the drive to redistribute wear"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "Falling health on a solid state drive reports consumed write endurance, which does not recover. Backup and replacement is the only useful response; defragmenting adds writes and shortens its life further, and formatting does not reset wear."
+  },
+  {
+   "id": "e2q072",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.2",
+   "difficulty": 4,
+   "stem": "A RAID 1 array reports both drives as healthy, but the volume is read-only and the controller reports the array as inconsistent. What is the MOST appropriate first step?",
+   "options": [
+    "Check the controller's event log and battery or cache status",
+    "Convert the array to RAID 0",
+    "Delete and recreate the array",
+    "Replace both drives"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "Healthy members with an inconsistent array points at the controller rather than the disks, and a failed cache battery commonly forces a safe read-only state. Recreating the array or converting it destroys the data, and replacing healthy drives addresses nothing."
+  },
+  {
+   "id": "e2q073",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.2",
+   "difficulty": 3,
+   "stem": "A user reports that an external drive is not visible on their computer. The drive's light is off and it makes no sound. Which should be checked FIRST?",
+   "options": [
+    "The drive's power supply and cable",
+    "The file system of the drive",
+    "The computer's drive letter assignments",
+    "The user's account permissions"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "No light and no sound means the drive is not receiving power, so nothing further up the chain can matter. Drive letters, file systems and permissions all presuppose a drive that is running and detected."
+  },
+  {
+   "id": "e2q074",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.2",
+   "difficulty": 3,
+   "stem": "A system takes several minutes to boot and the storage drive is a mechanical disk that reports reallocated sector counts climbing each week. Which conclusion is correct?",
+   "options": [
+    "The drive is failing and should be replaced before it becomes unreadable",
+    "The drive's cable should be replaced to restore speed",
+    "The drive needs its partition table rebuilt",
+    "The system needs more memory"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "Reallocated sectors are the drive remapping failing areas, and a count that climbs means the surface is degrading. That is an impending failure rather than a configuration or cabling matter."
+  },
+  {
+   "id": "e2q075",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.3",
+   "difficulty": 3,
+   "stem": "A user's second monitor goes black for a second every few minutes, then returns. Both monitors use the same model of cable from the same graphics card. Which should be tried FIRST?",
+   "options": [
+    "Reinstall the operating system",
+    "Lower the resolution on both monitors",
+    "Replace the graphics card",
+    "Swap the cable with the working monitor's to see whether the fault follows it"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Swapping one variable between a working and failing path tells you immediately whether the cable is at fault, and costs nothing. Replacing the card is expensive guesswork when only one of its outputs misbehaves."
+  },
+  {
+   "id": "e2q076",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.3",
+   "difficulty": 3,
+   "stem": "A projector's image is dim and has an overall yellow cast, and the unit has been in service for several years. Which is the MOST likely cause?",
+   "options": [
+    "The lamp is near the end of its service life",
+    "The input cable is loose",
+    "The resolution is set too high",
+    "The screen is too reflective"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "Projector lamps lose brightness and shift colour as they age, which is exactly dim output with a cast after years of use. A loose cable produces dropouts or no signal rather than gradual dimming."
+  },
+  {
+   "id": "e2q077",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.3",
+   "difficulty": 3,
+   "stem": "A user reports no sound from their monitor's built-in speakers after connecting it by HDMI. The monitor displays correctly. Which should the technician check FIRST?",
+   "options": [
+    "The HDMI cable length",
+    "The operating system's selected audio output device",
+    "The graphics card's memory",
+    "The monitor's backlight setting"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "HDMI carries audio and video together, and a working picture proves the link is fine, so the usual cause is that the system is still sending audio to a different device. Backlight and video memory do not affect sound."
+  },
+  {
+   "id": "e2q078",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.3",
+   "difficulty": 4,
+   "stem": "A monitor displays a stable image but with visible horizontal tearing during fast motion. Which setting should the technician adjust?",
+   "options": [
+    "Increase the monitor's brightness",
+    "Change the colour profile",
+    "Reduce the mouse polling rate",
+    "Enable the display's adaptive sync or the driver's vertical sync option"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Tearing happens when frames are delivered out of step with the display's refresh, and synchronising the two removes it. Brightness and colour settings change appearance rather than timing."
+  },
+  {
+   "id": "e2q079",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.4",
+   "difficulty": 3,
+   "stem": "A phone becomes uncomfortably hot and the battery drains quickly, starting after the user installed an application from outside the official store. Which is the MOST likely cause?",
+   "options": [
+    "The installed application is running continuously in the background",
+    "The phone needs a new SIM",
+    "The screen brightness is set too high",
+    "The charging cable is faulty"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "Heat and heavy drain beginning immediately after a sideloaded installation point at that application consuming the processor constantly, which is also how mobile malware presents. Brightness drains the battery without the heat pattern, and a cable affects charging rather than idle consumption."
+  },
+  {
+   "id": "e2q080",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.4",
+   "difficulty": 3,
+   "stem": "A tablet's screen responds to touch only in the upper half, while the display is undamaged and shows images correctly across the whole panel. Which is the MOST likely cause?",
+   "options": [
+    "A damaged digitizer or its connector",
+    "An exhausted battery",
+    "An incorrect display scaling setting",
+    "A failing backlight"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "The picture being perfect across the whole panel separates the display layer from the touch layer, leaving the digitizer or its connection. Backlight and battery faults do not create a region that ignores touch."
+  },
+  {
+   "id": "e2q081",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.4",
+   "difficulty": 3,
+   "stem": "A user reports their phone no longer charges wirelessly but charges normally by cable. Which should the technician check FIRST?",
+   "options": [
+    "Whether the phone's software needs reinstalling",
+    "Whether a thick case or a metal object is between the phone and the pad",
+    "Whether the phone's storage is full",
+    "Whether the battery needs replacing"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Wireless charging works by induction across a short gap, so a thick case or anything metallic between the two is the common cause. The battery is evidently fine because cable charging works."
+  },
+  {
+   "id": "e2q082",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.4",
+   "difficulty": 3,
+   "stem": "A phone that was working normally now shows a much shorter battery life, and the operating system reports battery health at 71%. What should be advised?",
+   "options": [
+    "The screen should be replaced",
+    "The phone requires a factory reset",
+    "The battery has degraded with age and replacing it will restore runtime",
+    "The charging cable should be replaced"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "Reported health is the capacity remaining against the original, so 71% means the cell holds roughly three quarters of what it did. That is wear, and only a new battery restores runtime."
+  },
+  {
+   "id": "e2q083",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.5",
+   "difficulty": 3,
+   "stem": "A laptop connects to the office wireless network and gets an address, but cannot reach internal servers or the internet. Other laptops on the same network work. Which should be checked FIRST?",
+   "options": [
+    "Whether the laptop has a spare USB port",
+    "Whether the laptop's screen resolution is correct",
+    "Whether the laptop joined the guest network instead of the staff network",
+    "Whether the laptop's battery is charged"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "Getting an address but reaching nothing internal is what a guest network does by design, and it is easy to join by mistake when both are broadcast. The other options have nothing to do with network reachability."
+  },
+  {
+   "id": "e2q084",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.5",
+   "difficulty": 4,
+   "stem": "Users on one floor report that the network is unusable, and the switch for that floor shows all port lights flashing in unison at a high rate with no traffic being passed. Which is the MOST likely cause?",
+   "options": [
+    "A DHCP server that has run out of addresses",
+    "A broadcast storm, often from a loop between two switch ports",
+    "An incorrect default gateway on the clients",
+    "A failed uplink cable"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Every port flashing together while nothing useful moves is the signature of a broadcast storm, usually caused by a cable connecting a switch back to itself or to another switch twice. A failed uplink would simply stop traffic, and address or gateway problems do not saturate the switch."
+  },
+  {
+   "id": "e2q085",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.5",
+   "difficulty": 3,
+   "stem": "A user working from home reports the connection drops whenever someone uses the microwave, and they are on wireless. Which change is MOST likely to resolve it?",
+   "options": [
+    "Raise the router's transmit power",
+    "Change the wireless passphrase",
+    "Shorten the DHCP lease",
+    "Move the client to the 5 GHz band"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Microwave ovens emit in the 2.4 GHz range, so moving to 5 GHz steps out of the interference entirely. Raising power does not overcome broadband interference, and passphrase and lease settings are unrelated."
+  },
+  {
+   "id": "e2q086",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.5",
+   "difficulty": 3,
+   "stem": "A technician can ping a remote server by its address but not by its name, from one workstation only. Which should be checked FIRST?",
+   "options": [
+    "The remote server's power state",
+    "The DNS server settings on that workstation",
+    "The workstation's graphics driver",
+    "The switch's port speed"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Reaching the host by address proves routing and the server are fine, so the fault is name resolution, and it being one workstation points at that machine's DNS configuration or cache rather than anything shared."
+  },
+  {
+   "id": "e2q087",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.6",
+   "difficulty": 3,
+   "stem": "A laser printer jams repeatedly, and the jammed sheets are consistently crumpled around the heated rollers. Which component should be inspected?",
+   "options": [
+    "The fuser assembly",
+    "The toner cartridge",
+    "The pickup roller",
+    "The network interface"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "The heated rollers are the fuser, so sheets crumpling there points at it: worn rollers or debris on them grab the page. A pickup roller fault shows as failure to feed, and toner affects the image rather than the paper's path."
+  },
+  {
+   "id": "e2q088",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.6",
+   "difficulty": 3,
+   "stem": "Printed pages from a laser printer come out with a faint grey background across the whole sheet. Which is the MOST likely cause?",
+   "options": [
+    "A loose network cable",
+    "An incorrect page size setting",
+    "Paper loaded in the wrong orientation",
+    "A worn imaging drum or toner cartridge at the end of its life"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Toner attaching where it should not across the whole page points at a drum that no longer holds a clean charge, which is wear. Orientation and page size change layout, and the network affects whether a job arrives at all."
+  },
+  {
+   "id": "e2q089",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.6",
+   "difficulty": 3,
+   "stem": "A user complains that their documents print with the correct content but shifted so that the bottom line falls off the page. Which setting should be checked FIRST?",
+   "options": [
+    "The paper size selected in the driver against the paper actually loaded",
+    "The printer's network address",
+    "The toner level",
+    "The fuser temperature"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "Content positioned correctly but running off the sheet is a mismatch between the page size the driver formats for and the paper in the tray, such as Letter against A4. Toner, addressing and fusing do not move content on the page."
+  },
+  {
+   "id": "e2q090",
+   "kind": "ordering",
+   "domain": "5.0",
+   "objective": "5.1",
+   "difficulty": 4,
+   "stem": "A desktop shows no sign of power at all. Place the checks in the order a technician should carry them out, from first to last.",
+   "steps": [
+    "Confirm the wall outlet works using another device",
+    "Check the power cable is seated at both ends and the supply's switch is on",
+    "Confirm the voltage selector, if fitted, matches the local mains",
+    "Check the 24-pin and CPU power connectors are seated on the motherboard",
+    "Test the power supply with a tester or a known-good unit",
+    "Replace the power supply if it fails the test, then retest the system"
+   ],
+   "explanation": "The order runs from what costs nothing and is most often wrong to what costs most to check. The outlet and cable come first because they are free to rule out, the voltage selector before anything is powered further, and a part is only replaced once a test has actually implicated it."
+  }
+ ]
+}

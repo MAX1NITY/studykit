@@ -8,39 +8,50 @@
  * author.
  */
 import assert from "node:assert/strict";
-import fs from "node:fs";
 
-const exam = JSON.parse(
-  fs.readFileSync(new URL("../content/exams/core1-exam-1.json", import.meta.url)),
-);
+const { BANKS } = await import("../lib/exam/bank.ts");
 const { DOMAINS, OBJECTIVE_IDS, EXAM, domainQuota } = await import("../lib/exam/core1.ts");
 
+assert.ok(BANKS.length >= 1, "there must be at least one paper");
+assert.equal(
+  new Set(BANKS.map((b) => b.id)).size,
+  BANKS.length,
+  "paper ids must be unique",
+);
+
+// No question id may repeat across papers: attempts are keyed by question id,
+// so a collision would mark one paper's answer against another's question.
+const everyId = BANKS.flatMap((b) => b.questions.map((q) => `${b.id}:${q.id}`));
+assert.equal(new Set(everyId).size, everyId.length);
+
+for (const exam of BANKS) {
+const paper = exam.title;
 const qs = exam.questions;
 
 // ------------------------------------------------------- shape of the paper
-assert.equal(qs.length, EXAM.questions, `a full paper is ${EXAM.questions} questions`);
+assert.equal(qs.length, EXAM.questions, `${paper}: a full paper is ${EXAM.questions} questions`);
 assert.equal(exam.minutes, EXAM.minutes);
 
 const quota = domainQuota(EXAM.questions);
 const byDomain = {};
 for (const q of qs) byDomain[q.domain] = (byDomain[q.domain] ?? 0) + 1;
-assert.deepEqual(byDomain, quota, "domain counts must match the published weights");
+assert.deepEqual(byDomain, quota, `${paper}: domain counts must match the published weights`);
 
 // Performance-based questions: CompTIA says expect two to five.
 const pbq = qs.filter((q) => ["ordering", "matching", "diagram"].includes(q.kind));
-assert.ok(pbq.length >= 2 && pbq.length <= 5, `${pbq.length} PBQs, expected 2-5`);
+assert.ok(pbq.length >= 2 && pbq.length <= 5, `${paper}: ${pbq.length} PBQs, expected 2-5`);
 
-assert.equal(new Set(qs.map((q) => q.id)).size, qs.length, "ids must be unique");
+assert.equal(new Set(qs.map((q) => q.id)).size, qs.length, `${paper}: ids must be unique`);
 
 // Every objective should be examined at least once, or the paper has a hole.
 const covered = new Set(qs.map((q) => q.objective));
-assert.equal(covered.size, OBJECTIVE_IDS.size, `covers ${covered.size}/${OBJECTIVE_IDS.size} objectives`);
+assert.equal(covered.size, OBJECTIVE_IDS.size, `${paper}: covers ${covered.size}/${OBJECTIVE_IDS.size} objectives`);
 
 // ------------------------------------------------------- each question
 const seenStems = new Set();
 
 for (const q of qs) {
-  const where = `${q.id} (${q.domain} ${q.objective})`;
+  const where = `${paper} ${q.id} (${q.domain} ${q.objective})`;
 
   assert.ok(OBJECTIVE_IDS.has(q.objective), `${where}: objective not on the official list`);
   assert.equal(`${q.objective[0]}.0`, q.domain, `${where}: objective does not belong to its domain`);
@@ -131,10 +142,13 @@ const firstOption = qs.filter(
 const singles = qs.filter((q) => q.kind === "single").length;
 assert.ok(
   firstOption / singles < 0.45,
-  `${firstOption}/${singles} single-answer questions have the answer first - too predictable`,
+  `${paper}: ${firstOption}/${singles} single-answer questions have the answer first`,
 );
 
 console.log(
-  `exam bank: ok - ${qs.length} questions, ${pbq.length} performance-based, ` +
+  `  ${paper}: ${qs.length} questions, ${pbq.length} performance-based, ` +
     `${covered.size} objectives`,
 );
+}
+
+console.log(`exam bank: ok - ${BANKS.length} paper(s)`);

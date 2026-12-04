@@ -1,18 +1,19 @@
-import examData from "@/content/exams/core1-exam-1.json";
+import exam1 from "@/content/exams/core1-exam-1.json";
+import exam2 from "@/content/exams/core1-exam-2.json";
 import { DOMAINS, domain as findDomain } from "./core1.ts";
 import { present, interpret, type Answerable, type Submitted } from "./select.ts";
 import { grade } from "./grade.ts";
 
 /**
- * The authored Core 1 practice exam.
+ * The authored Core 1 practice exams.
  *
  * Fixed content, written against the published objectives and shipped with
  * the app rather than generated or stored per user. Everyone sits the same
- * paper, so there is nothing to keep in step between a database and a file,
+ * papers, so there is nothing to keep in step between a database and a file,
  * and a question cannot quietly change under someone mid-revision.
  *
- * It is imported rather than read from disk so the bundler carries it into
- * the deployed function; at ninety questions that is a small file.
+ * They are imported rather than read from disk so the bundler carries them
+ * into the deployed function; at ninety questions each these are small files.
  */
 export interface BankQuestion extends Answerable {
   id: string;
@@ -29,18 +30,31 @@ export interface Bank {
   title: string;
   exam: string;
   minutes: number;
+  /**
+   * A paper that has been sat and should not be offered again, but whose
+   * questions must stay here: a finished attempt is marked against them, so
+   * removing the file would take the result with it.
+   */
+  retired?: boolean;
   questions: BankQuestion[];
 }
 
-export const BANK = examData as unknown as Bank;
+const ALL = [exam1, exam2] as unknown as Bank[];
 
-export function bankQuestion(id: string): BankQuestion | undefined {
-  return BANK.questions.find((q) => q.id === id);
+/** Every paper, including retired ones. Marking an old attempt needs these. */
+export const BANKS: Bank[] = ALL;
+
+/** The papers that can still be started, in the order they are offered. */
+export const PAPERS: Bank[] = ALL.filter((b) => !b.retired);
+
+export function bank(id: string | null | undefined): Bank | undefined {
+  if (!id) return undefined;
+  return ALL.find((b) => b.id === id);
 }
 
 /** The paper as the student sees it: no answers anywhere in here. */
-export function presentedPaper() {
-  return BANK.questions.map((q) => present(q));
+export function presentedPaper(paper: Bank) {
+  return paper.questions.map((q) => present(q));
 }
 
 export interface QuestionMark {
@@ -76,12 +90,12 @@ export interface Marked {
  * Unanswered questions score zero rather than being left out of the total,
  * because that is what happens on the day.
  */
-export function markPaper(answers: Record<string, Submitted>): Marked {
+export function markPaper(paper: Bank, answers: Record<string, Submitted>): Marked {
   const marks: Record<string, QuestionMark> = {};
   let earned = 0;
   let answered = 0;
 
-  for (const q of BANK.questions) {
+  for (const q of paper.questions) {
     const given = answers[q.id] ?? null;
     if (given) answered += 1;
     const mark = grade(q as Parameters<typeof grade>[0], interpret(q, given));
@@ -89,11 +103,11 @@ export function markPaper(answers: Record<string, Submitted>): Marked {
     earned += mark.score;
   }
 
-  const total = BANK.questions.length;
+  const total = paper.questions.length;
   const percent = total ? Math.round((earned / (total * 100)) * 10_000) / 100 : 0;
 
   const byDomain = DOMAINS.map((d) => {
-    const qs = BANK.questions.filter((q) => q.domain === d.id);
+    const qs = paper.questions.filter((q) => q.domain === d.id);
     const got = qs.reduce((n, q) => n + marks[q.id].score, 0);
     return {
       domain: d.id,
@@ -104,7 +118,7 @@ export function markPaper(answers: Record<string, Submitted>): Marked {
   }).filter((d) => d.questions > 0);
 
   const objectives = new Map<string, BankQuestion[]>();
-  for (const q of BANK.questions) {
+  for (const q of paper.questions) {
     if (!objectives.has(q.objective)) objectives.set(q.objective, []);
     objectives.get(q.objective)!.push(q);
   }

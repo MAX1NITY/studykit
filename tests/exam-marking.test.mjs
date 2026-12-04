@@ -9,19 +9,24 @@
  */
 import assert from "node:assert/strict";
 
-const { BANK, markPaper, presentedPaper } = await import("../lib/exam/bank.ts");
+const { BANKS, markPaper, presentedPaper } = await import("../lib/exam/bank.ts");
 const { present } = await import("../lib/exam/select.ts");
 const { DIAGRAMS } = await import("../lib/exam/diagrams.ts");
 
+for (const PAPER of BANKS) {
+const label = PAPER.title;
+
 // ------------------------------------------------- nothing leaks to the client
-const shown = presentedPaper();
-assert.equal(shown.length, 90);
-const wire = JSON.stringify(shown);
-assert.ok(!wire.includes("answer_indexes"), "the paper must not carry answer indexes");
-assert.ok(!wire.includes("explanation"), "the paper must not carry explanations");
+const shown = presentedPaper(PAPER);
+assert.equal(shown.length, 90, `${label}: wrong length`);
+// Checked by key rather than by searching the JSON for a word: a question
+// may legitimately ask "which is the MOST likely explanation?", and a string
+// search turns that into a false alarm.
 for (const q of shown) {
-  assert.ok(!("pairs" in q), `${q.id}: the pairing leaked`);
-  assert.ok(!("steps" in q) || Array.isArray(q.steps), `${q.id}: bad steps`);
+  for (const secret of ["answer_indexes", "explanation", "pairs"]) {
+    assert.ok(!(secret in q), `${label} ${q.id}: ${secret} leaked to the client`);
+  }
+  assert.ok(!("steps" in q) || Array.isArray(q.steps), `${label} ${q.id}: bad steps`);
 }
 
 // Diagram questions must carry a drawing the client can actually render.
@@ -48,19 +53,19 @@ function perfectAnswer(q) {
 
 // ------------------------------------------------------------- a perfect paper
 const perfect = {};
-for (const q of BANK.questions) perfect[q.id] = perfectAnswer(q);
+for (const q of PAPER.questions) perfect[q.id] = perfectAnswer(q);
 
-const full = markPaper(perfect);
+const full = markPaper(PAPER, perfect);
 assert.equal(full.percent, 100, "answering every question correctly must score 100");
 assert.equal(full.answered, 90);
-for (const q of BANK.questions) {
+for (const q of PAPER.questions) {
   assert.equal(full.marks[q.id].score, 100, `${q.id} (${q.kind}) did not mark full`);
 }
 assert.ok(full.byDomain.every((d) => d.percent === 100));
 assert.ok(full.byObjective.every((o) => o.percent === 100));
 
 // ------------------------------------------------------------- a blank paper
-const blank = markPaper({});
+const blank = markPaper(PAPER, {});
 assert.equal(blank.percent, 0, "an unanswered paper scores zero");
 assert.equal(blank.answered, 0);
 assert.equal(blank.byDomain.length, 5, "every domain still reports");
@@ -75,7 +80,7 @@ assert.deepEqual(
 
 // -------------------------------------------------------- a wrong-everywhere paper
 const wrong = {};
-for (const q of BANK.questions) {
+for (const q of PAPER.questions) {
   const view = present(q);
   if (q.kind === "single" || q.kind === "multiple") {
     const right = q.answer_indexes.map((i) => q.options[i]);
@@ -89,16 +94,16 @@ for (const q of BANK.questions) {
     wrong[q.id] = { chose: correct.map((_, i) => correct[(i + 1) % correct.length]) };
   }
 }
-const bad = markPaper(wrong);
+const bad = markPaper(PAPER, wrong);
 assert.ok(bad.percent < 20, `a wrong paper should score low, got ${bad.percent}%`);
 
 // ------------------------------------------- "what to work on" actually ranks
 // Answer domain 2.0 perfectly and 5.0 wrongly; 5.0 objectives must rank worse.
 const mixed = {};
-for (const q of BANK.questions) {
+for (const q of PAPER.questions) {
   mixed[q.id] = q.domain === "5.0" ? wrong[q.id] : perfect[q.id];
 }
-const partial = markPaper(mixed);
+const partial = markPaper(PAPER, mixed);
 const net = partial.byDomain.find((d) => d.domain === "2.0");
 const trouble = partial.byDomain.find((d) => d.domain === "5.0");
 assert.equal(net.percent, 100);
@@ -115,6 +120,9 @@ assert.ok(
 assert.ok(partial.byObjective.every((o) => o.title.length > 10), "objectives need titles");
 
 console.log(
-  `exam marking: ok - perfect ${full.percent}%, blank ${blank.percent}%, ` +
+  `  ${label}: perfect ${full.percent}%, blank ${blank.percent}%, ` +
     `wrong ${bad.percent}%, mixed ${partial.percent}%`,
 );
+}
+
+console.log(`exam marking: ok - ${BANKS.length} paper(s)`);

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { TopBar } from "@/components/chrome";
-import { BANK, markPaper, msLeftOn } from "@/lib/exam/bank";
+import { bank, markPaper, msLeftOn } from "@/lib/exam/bank";
 import { present, interpret, detailForDisplay, type Submitted } from "@/lib/exam/select";
 import { grade } from "@/lib/exam/grade";
 import { EXAM } from "@/lib/exam/core1";
@@ -43,12 +43,13 @@ export default async function ResultPage({
 
   const { data } = await supabase
     .from("practice_attempts")
-    .select("id, started_at, submitted_at, seconds_allowed, score_percent, answers")
+    .select("id, exam_id, started_at, submitted_at, seconds_allowed, score_percent, answers")
     .eq("id", id)
     .maybeSingle();
 
   const attempt = data as {
     id: string;
+    exam_id: string;
     started_at: string;
     submitted_at: string | null;
     seconds_allowed: number;
@@ -57,6 +58,8 @@ export default async function ResultPage({
   } | null;
 
   if (!attempt) notFound();
+  const paper = bank(attempt.exam_id);
+  if (!paper) notFound();
 
   const answers = attempt.answers ?? {};
 
@@ -64,7 +67,7 @@ export default async function ResultPage({
   // the result is the same whoever notices first.
   if (!attempt.submitted_at) {
     if (msLeftOn(attempt) > 0) redirect(`/prep/exam/${id}`);
-    const marked = markPaper(answers);
+    const marked = markPaper(paper, answers);
     await supabase
       .from("practice_attempts")
       .update({
@@ -75,9 +78,9 @@ export default async function ResultPage({
       .eq("id", id);
   }
 
-  const result = markPaper(answers);
+  const result = markPaper(paper, answers);
 
-  const items: ReviewItem[] = BANK.questions.map((q, index) => {
+  const items: ReviewItem[] = paper.questions.map((q, index) => {
     const submitted = answers[q.id] ?? null;
     const mark = grade(q, interpret(q, submitted));
     return {
@@ -105,7 +108,7 @@ export default async function ResultPage({
       <TopBar
         breadcrumb={
           <Link href="/prep/exam" className="hover:text-ink">
-            {BANK.title}
+            {paper.title}
           </Link>
         }
       />

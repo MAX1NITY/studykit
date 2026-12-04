@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { getSession } from "@/lib/auth";
 import { fail, failFrom, unauthorized } from "@/lib/api";
 import type { Submitted } from "@/lib/exam/select";
-import { BANK, markPaper } from "@/lib/exam/bank";
+import { bank, markPaper, type Bank } from "@/lib/exam/bank";
 
 export const maxDuration = 60;
 
@@ -32,8 +32,8 @@ async function load(supabase: SupabaseClient, id: string) {
 }
 
 /** Only ids that are actually on this paper, so a tampered client cannot grow it. */
-function clean(answers: Answers | undefined): Answers {
-  const allowed = new Set(BANK.questions.map((q) => q.id));
+function clean(paper: Bank, answers: Answers | undefined): Answers {
+  const allowed = new Set(paper.questions.map((q) => q.id));
   const out: Answers = {};
   for (const [id, answer] of Object.entries(answers ?? {})) {
     if (allowed.has(id)) out[id] = answer;
@@ -62,7 +62,10 @@ export async function PUT(
     if (!attempt) return fail("That attempt was not found.", 404);
     if (attempt.submitted_at) return fail("That paper is already marked.", 409);
 
-    const answers = clean(body.answers);
+    const paper = bank(attempt.exam_id);
+    if (!paper) return fail("That paper is no longer available.", 410);
+
+    const answers = clean(paper, body.answers);
     const { error } = await session.supabase
       .from("practice_attempts")
       .update({ answers, answers_saved_at: new Date().toISOString() })
@@ -108,8 +111,14 @@ export async function POST(
       return Response.json({ id, alreadyMarked: true, percent: attempt.score_percent });
     }
 
-    const answers = { ...clean(attempt.answers ?? {}), ...clean(body.answers) };
-    const result = markPaper(answers);
+    const paper = bank(attempt.exam_id);
+    if (!paper) return fail("That paper is no longer available.", 410);
+
+    const answers = {
+      ...clean(paper, attempt.answers ?? {}),
+      ...clean(paper, body.answers),
+    };
+    const result = markPaper(paper, answers);
 
     const { error } = await session.supabase
       .from("practice_attempts")

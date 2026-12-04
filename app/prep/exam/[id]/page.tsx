@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { TopBar } from "@/components/chrome";
-import { BANK, presentedPaper, msLeftOn } from "@/lib/exam/bank";
+import { bank, presentedPaper, msLeftOn } from "@/lib/exam/bank";
 import type { Submitted } from "@/lib/exam/select";
 import { EXAM } from "@/lib/exam/core1";
 import { Paper } from "./paper";
@@ -20,12 +20,13 @@ export default async function AttemptPage({
 
   const { data } = await supabase
     .from("practice_attempts")
-    .select("id, started_at, submitted_at, seconds_allowed, answers")
+    .select("id, exam_id, started_at, submitted_at, seconds_allowed, answers")
     .eq("id", id)
     .maybeSingle();
 
   const attempt = data as {
     id: string;
+    exam_id: string;
     started_at: string;
     submitted_at: string | null;
     seconds_allowed: number;
@@ -33,6 +34,8 @@ export default async function AttemptPage({
   } | null;
 
   if (!attempt) notFound();
+  const paper = bank(attempt.exam_id);
+  if (!paper) notFound();
   if (attempt.submitted_at) redirect(`/prep/exam/${id}/result`);
 
   const msLeft = msLeftOn(attempt);
@@ -43,11 +46,11 @@ export default async function AttemptPage({
 
   return (
     <>
-      <TopBar breadcrumb={`${EXAM.name} · ${BANK.title}`} />
+      <TopBar breadcrumb={`${EXAM.name} · ${paper.title}`} />
       <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-6 sm:px-6">
         <Paper
           attemptId={attempt.id}
-          questions={presentedPaper()}
+          questions={presentedPaper(paper)}
           answers={attempt.answers ?? {}}
           msRemaining={msLeft}
         />
