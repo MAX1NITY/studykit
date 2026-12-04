@@ -157,11 +157,82 @@ const PRINTER_PATH = `<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/s
   <path d="M470 172 V130 q0 -16 16 -16 H505" ${LINE} stroke-dasharray="5 4"/>
 </svg>`;
 
+const LAPTOP_INTERNALS = `<svg viewBox="0 0 660 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Laptop interior with the base cover removed, six lettered positions">
+  <rect x="24" y="24" width="612" height="392" ${BOX}/>
+
+  <!-- the large flat block along the near edge -->
+  <rect x="120" y="280" width="400" height="106" ${BOX}/>
+  ${marker(90, 333, "A")}
+
+  <!-- two stacked slots -->
+  <rect x="150" y="150" width="190" height="20" ${BOX}/>
+  <rect x="150" y="180" width="190" height="20" ${BOX}/>
+  ${marker(120, 175, "B")}
+
+  <!-- the longer card -->
+  <rect x="396" y="150" width="150" height="24" ${BOX}/>
+  ${marker(572, 162, "C")}
+
+  <!-- the shorter card -->
+  <rect x="396" y="200" width="88" height="24" ${BOX}/>
+  ${marker(510, 212, "D")}
+
+  <!-- cooling, at the far edge -->
+  <circle cx="200" cy="80" r="38" ${BOX}/>
+  <path d="M238 80 H420" ${LINE} stroke-width="6"/>
+  <rect x="420" y="62" width="60" height="36" ${BOX}/>
+  ${marker(330, 40, "E")}
+
+  <!-- the coin cell -->
+  <circle cx="560" cy="300" r="20" ${BOX}/>
+  ${marker(560, 350, "F")}
+</svg>`;
+
+const T568B = `<svg viewBox="0 0 660 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RJ45 plug with eight numbered pin positions">
+  <!-- plug body with its latch -->
+  <path d="M130 90 h400 v150 h-400 z" ${LINE}/>
+  <path d="M290 90 v-34 h80 v34" ${LINE}/>
+
+  <rect x="152" y="104" width="30" height="62" ${BOX}/>
+  <text x="167" y="190" ${LABEL}>1</text>
+  ${marker(167, 262, "A")}
+
+  <rect x="198" y="104" width="30" height="62" ${BOX}/>
+  <text x="213" y="190" ${LABEL}>2</text>
+  ${marker(213, 262, "B")}
+
+  <rect x="244" y="104" width="30" height="62" ${BOX}/>
+  <text x="259" y="190" ${LABEL}>3</text>
+  ${marker(259, 262, "C")}
+
+  <rect x="290" y="104" width="30" height="62" ${BOX}/>
+  <text x="305" y="190" ${LABEL}>4</text>
+  ${marker(305, 262, "D")}
+
+  <rect x="336" y="104" width="30" height="62" ${BOX}/>
+  <text x="351" y="190" ${LABEL}>5</text>
+  ${marker(351, 262, "E")}
+
+  <rect x="382" y="104" width="30" height="62" ${BOX}/>
+  <text x="397" y="190" ${LABEL}>6</text>
+  ${marker(397, 262, "F")}
+
+  <rect x="428" y="104" width="30" height="62" ${BOX}/>
+  <text x="443" y="190" ${LABEL}>7</text>
+  ${marker(443, 262, "G")}
+
+  <rect x="474" y="104" width="30" height="62" ${BOX}/>
+  <text x="489" y="190" ${LABEL}>8</text>
+  ${marker(489, 262, "H")}
+</svg>`;
+
 export const DIAGRAMS: Record<string, string> = {
   "soho-topology": SOHO,
   motherboard: MOTHERBOARD,
   "rear-io": REAR_IO,
   "printer-path": PRINTER_PATH,
+  "laptop-internals": LAPTOP_INTERNALS,
+  t568b: T568B,
 };
 
 export function diagram(name: string | null | undefined): string | null {
