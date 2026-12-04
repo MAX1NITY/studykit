@@ -226,6 +226,55 @@ const T568B = `<svg viewBox="0 0 660 300" xmlns="http://www.w3.org/2000/svg" rol
   ${marker(489, 262, "H")}
 </svg>`;
 
+const AP_CHANNELS = `<svg viewBox="0 0 660 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Open plan office with four access points whose coverage overlaps">
+  <rect x="24" y="24" width="612" height="352" ${BOX}/>
+
+  <!-- coverage, drawn faintly so the overlaps are visible -->
+  <circle cx="200" cy="140" r="130" ${LINE} stroke-dasharray="4 5"/>
+  <circle cx="440" cy="140" r="130" ${LINE} stroke-dasharray="4 5"/>
+  <circle cx="200" cy="268" r="130" ${LINE} stroke-dasharray="4 5"/>
+  <circle cx="440" cy="268" r="130" ${LINE} stroke-dasharray="4 5"/>
+
+  <rect x="176" y="120" width="48" height="26" ${BOX}/>
+  ${marker(200, 180, "A")}
+
+  <rect x="416" y="120" width="48" height="26" ${BOX}/>
+  ${marker(440, 180, "B")}
+
+  <rect x="176" y="248" width="48" height="26" ${BOX}/>
+  ${marker(200, 308, "C")}
+
+  <rect x="416" y="248" width="48" height="26" ${BOX}/>
+  ${marker(440, 308, "D")}
+</svg>`;
+
+const ROUTER_PORTS = `<svg viewBox="0 0 660 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rear panel of a small office wireless router with five lettered positions">
+  <rect x="24" y="40" width="612" height="140" ${BOX}/>
+
+  <!-- the port set apart from the group -->
+  <rect x="60" y="72" width="44" height="38" ${BOX}/>
+  <rect x="75" y="110" width="14" height="9" ${BOX}/>
+  ${marker(82, 152, "A")}
+
+  <!-- the group of four -->
+  <rect x="158" y="72" width="44" height="38" ${BOX}/>
+  <rect x="210" y="72" width="44" height="38" ${BOX}/>
+  <rect x="262" y="72" width="44" height="38" ${BOX}/>
+  <rect x="314" y="72" width="44" height="38" ${BOX}/>
+  ${marker(258, 152, "B")}
+
+  <rect x="414" y="80" width="52" height="22" ${BOX}/>
+  ${marker(440, 152, "C")}
+
+  <circle cx="520" cy="92" r="10" ${BOX}/>
+  <circle cx="520" cy="92" r="4" ${BOX}/>
+  ${marker(520, 152, "D")}
+
+  <circle cx="588" cy="92" r="15" ${BOX}/>
+  <circle cx="588" cy="92" r="5" ${BOX}/>
+  ${marker(588, 152, "E")}
+</svg>`;
+
 export const DIAGRAMS: Record<string, string> = {
   "soho-topology": SOHO,
   motherboard: MOTHERBOARD,
@@ -233,6 +282,8 @@ export const DIAGRAMS: Record<string, string> = {
   "printer-path": PRINTER_PATH,
   "laptop-internals": LAPTOP_INTERNALS,
   t568b: T568B,
+  "ap-channels": AP_CHANNELS,
+  "router-ports": ROUTER_PORTS,
 };
 
 export function diagram(name: string | null | undefined): string | null {

@@ -1,0 +1,1671 @@
+{
+ "id": "core1-exam-4",
+ "title": "Core 1 Practice Exam 4",
+ "exam": "220-1201",
+ "minutes": 90,
+ "questions": [
+  {
+   "id": "e4q001",
+   "kind": "single",
+   "domain": "1.0",
+   "objective": "1.1",
+   "difficulty": 3,
+   "stem": "A user asks how to stop their laptop camera being used without their knowledge, without relying on software settings. Which feature should the technician point out?",
+   "options": [
+    "The function key that dims the display",
+    "The physical privacy shutter on the camera",
+    "The fingerprint reader",
+    "The Kensington lock slot"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "A mechanical shutter blocks the lens regardless of what any software does, which is exactly the assurance asked for. A lock slot secures the hardware against theft and the other two have nothing to do with the camera."
+  },
+  {
+   "id": "e4q002",
+   "kind": "single",
+   "domain": "1.0",
+   "objective": "1.1",
+   "difficulty": 3,
+   "stem": "A laptop in a shared study area must be physically secured to the desk. Which feature allows this?",
+   "options": [
+    "The M.2 slot",
+    "The docking connector",
+    "The Kensington security slot",
+    "The express card bay"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "The Kensington slot takes a cable lock that anchors the machine to furniture. A docking connector carries signals, and the other two are internal expansion slots."
+  },
+  {
+   "id": "e4q003",
+   "kind": "single",
+   "domain": "1.0",
+   "objective": "1.1",
+   "difficulty": 3,
+   "stem": "A user reports that pressing a letter key on their laptop produces a number instead. Which is the MOST likely cause?",
+   "options": [
+    "The embedded numeric keypad has been toggled on",
+    "The keyboard ribbon cable is loose",
+    "The keyboard language has changed to another layout",
+    "The key caps have been swapped"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "Compact laptops overlay a numeric keypad on the letter keys, and the toggle is easy to press by accident. A language change swaps which symbols appear rather than producing digits from letters, and a loose ribbon gives dead keys rather than wrong ones."
+  },
+  {
+   "id": "e4q004",
+   "kind": "single",
+   "domain": "1.0",
+   "objective": "1.2",
+   "difficulty": 3,
+   "stem": "A user complains that their phone's display has a faint permanent image of the on-screen keyboard. The phone has an OLED panel. Which term describes this?",
+   "options": [
+    "Dead pixels",
+    "Burn-in",
+    "Backlight bleed",
+    "Ghost touch"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "OLED pixels age with use, so elements that display the same bright content wear unevenly and leave a permanent shadow. Dead pixels never light, backlight bleed does not apply to a self-emissive panel, and ghost touch is an input fault."
+  },
+  {
+   "id": "e4q005",
+   "kind": "multiple",
+   "domain": "1.0",
+   "objective": "1.2",
+   "difficulty": 3,
+   "stem": "A user says their phone screen rotates when they do not want it to. Which two should the technician check? (Select TWO.)",
+   "options": [
+    "Whether Bluetooth is enabled",
+    "Whether the SIM card is seated",
+    "Whether the charging port is clean",
+    "Whether the application itself supports rotation lock separately",
+    "Whether rotation lock is enabled"
+   ],
+   "answer_indexes": [
+    3,
+    4
+   ],
+   "explanation": "The system-wide rotation lock is the first thing to check, and some applications override it with their own setting, which is why the behaviour can persist. SIM, charging port and Bluetooth have no bearing on orientation."
+  },
+  {
+   "id": "e4q006",
+   "kind": "single",
+   "domain": "1.0",
+   "objective": "1.2",
+   "difficulty": 3,
+   "stem": "Which laptop display specification describes the number of pixels shown horizontally and vertically?",
+   "options": [
+    "Response time",
+    "Refresh rate",
+    "Brightness in nits",
+    "Resolution"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Resolution counts pixels in each direction. Refresh rate counts updates per second, nits measure brightness, and response time measures how quickly a pixel changes."
+  },
+  {
+   "id": "e4q007",
+   "kind": "single",
+   "domain": "1.0",
+   "objective": "1.3",
+   "difficulty": 3,
+   "stem": "A traveller wants to add a local data plan to their phone without removing the SIM for their home number. Which feature allows this?",
+   "options": [
+    "eSIM",
+    "Mobile hotspot",
+    "Near-field communication",
+    "Wi-Fi calling"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "An eSIM is provisioned electronically and can run alongside a physical SIM, which is exactly a second plan without swapping anything. Hotspot shares a connection, Wi-Fi calling routes calls over wireless, and NFC is short-range data."
+  },
+  {
+   "id": "e4q008",
+   "kind": "single",
+   "domain": "1.0",
+   "objective": "1.3",
+   "difficulty": 3,
+   "stem": "A user in a basement office has no cellular signal but good wireless. Which feature allows them to make and receive normal phone calls?",
+   "options": [
+    "Wi-Fi calling",
+    "Bluetooth tethering",
+    "A mobile hotspot",
+    "Airplane mode"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "Wi-Fi calling carries voice over the wireless network when the cellular signal cannot be reached. Tethering and hotspot share data connections rather than carrying calls, and airplane mode disables radios."
+  },
+  {
+   "id": "e4q009",
+   "kind": "single",
+   "domain": "1.0",
+   "objective": "1.3",
+   "difficulty": 4,
+   "stem": "A company issues phones that it owns and fully manages, but allows limited personal use. Which deployment model does this describe?",
+   "options": [
+    "An unmanaged device policy",
+    "Corporate owned, personally enabled",
+    "Bring your own device",
+    "Choose your own device from a personal account"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Corporate owned and personally enabled is the model where the organisation owns and controls the device while permitting some personal use. Bring your own device is the opposite, with the hardware belonging to the employee."
+  },
+  {
+   "id": "e4q010",
+   "kind": "single",
+   "domain": "1.0",
+   "objective": "1.3",
+   "difficulty": 3,
+   "stem": "A user's phone reports it cannot connect to the mobile network after travelling abroad, and the technician finds data roaming is switched off. What is the consequence of enabling it?",
+   "options": [
+    "The phone's wireless will be disabled",
+    "The phone will stop receiving calls",
+    "The phone's storage will be erased",
+    "The phone will use foreign networks for data, which may incur roaming charges"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Data roaming permits the phone to use another carrier's data network, which works but is billed by the home carrier. It is switched off by default precisely to prevent unexpected charges."
+  },
+  {
+   "id": "e4q011",
+   "kind": "single",
+   "domain": "1.0",
+   "objective": "1.1",
+   "difficulty": 3,
+   "stem": "A technician must replace a laptop's thermal paste after cleaning the heat sink. Where should the paste be applied?",
+   "options": [
+    "Spread thickly across the whole heat sink",
+    "Into the socket contacts",
+    "On the fan blades",
+    "A small amount on the bare processor die or heat spreader"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Paste fills the microscopic gap between the chip and the heat sink, so a small quantity on the chip is correct and excess insulates rather than conducts. Paste in a socket or on a fan causes damage and achieves nothing."
+  },
+  {
+   "id": "e4q012",
+   "kind": "single",
+   "domain": "1.0",
+   "objective": "1.2",
+   "difficulty": 3,
+   "stem": "Which laptop display feature allows the screen to remain readable when viewed from an angle, while deliberately obscuring it from someone standing beside the user?",
+   "options": [
+    "An integrated privacy screen",
+    "A higher refresh rate",
+    "A wider colour gamut",
+    "An anti-glare matte coating"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "A privacy screen narrows the viewing cone so that off-axis viewers see a dark screen. An anti-glare coating reduces reflections without limiting who can see the image, and refresh rate and gamut concern motion and colour."
+  },
+  {
+   "id": "e4q013",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.1",
+   "difficulty": 3,
+   "stem": "A technician must allow a cross-platform remote desktop tool that uses the Virtual Network Computing protocol. Which port is normally required?",
+   "options": [
+    "22",
+    "23",
+    "3389",
+    "5900"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "VNC listens on 5900 by default. Port 3389 is Microsoft's remote desktop, 22 is SSH and 23 is Telnet."
+  },
+  {
+   "id": "e4q014",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.1",
+   "difficulty": 3,
+   "stem": "A network device must download its configuration from a server at boot using a lightweight protocol with no authentication. Which port should be open?",
+   "options": [
+    "445",
+    "69",
+    "161",
+    "21"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "TFTP uses port 69 and is deliberately minimal, which is why it is used for boot-time transfers on a trusted network. FTP is 21 and has authentication, 445 is SMB and 161 is SNMP."
+  },
+  {
+   "id": "e4q015",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.2",
+   "difficulty": 3,
+   "stem": "An organisation wants one appliance providing firewalling, intrusion prevention, content filtering and antivirus at the network edge. Which describes this?",
+   "options": [
+    "Unified threat management",
+    "An unmanaged switch",
+    "A patch panel",
+    "A media converter"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "Unified threat management is the term for a single appliance combining those security functions. The other three are passive or simple connectivity devices with no security role."
+  },
+  {
+   "id": "e4q016",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.2",
+   "difficulty": 3,
+   "stem": "A technician needs a switch where VLANs and port speeds can be configured. Which type is required?",
+   "options": [
+    "A patch panel",
+    "A hub",
+    "An unmanaged switch",
+    "A managed switch"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Only a managed switch exposes configuration such as VLANs and port settings. An unmanaged switch forwards frames with no configuration, a hub repeats to every port, and a patch panel is passive."
+  },
+  {
+   "id": "e4q017",
+   "kind": "multiple",
+   "domain": "2.0",
+   "objective": "2.3",
+   "difficulty": 3,
+   "stem": "A technician is deploying Bluetooth barcode scanners on a shop floor. Which two statements are accurate? (Select TWO.)",
+   "options": [
+    "Bluetooth operates in the 5 GHz band",
+    "Devices must be paired before they exchange data",
+    "Each scanner needs its own access point",
+    "Bluetooth requires line of sight",
+    "Typical device-to-device range is around 10 metres for common classes"
+   ],
+   "answer_indexes": [
+    1,
+    4
+   ],
+   "explanation": "Common Bluetooth classes reach roughly ten metres and pairing establishes the trusted relationship before data flows. Bluetooth shares the 2.4 GHz band, passes through obstacles, and connects directly to a host rather than through an access point."
+  },
+  {
+   "id": "e4q018",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.4",
+   "difficulty": 3,
+   "stem": "Clients on a remote subnet receive no addresses, while clients on the same subnet as the DHCP server do. Which is MOST likely missing?",
+   "options": [
+    "A second DNS server",
+    "A static route on each client",
+    "A DHCP relay agent on the remote subnet's router",
+    "A faster switch"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "DHCP discovery is broadcast and routers do not forward broadcasts, so a remote subnet needs a relay agent to pass requests to the server. Name services and client routes do not affect address leasing."
+  },
+  {
+   "id": "e4q019",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.4",
+   "difficulty": 4,
+   "stem": "A technician changes a web server's address and updates its DNS A record, but many users still reach the old address for several hours. Which setting explains this?",
+   "options": [
+    "The record's time to live, which controls how long resolvers cache it",
+    "The domain's registrar lock",
+    "The record's priority value",
+    "The server's subnet mask"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "Resolvers cache a record for the length of its time to live, so a long value means clients keep the old answer until it expires. Lowering it before a planned change is the usual practice."
+  },
+  {
+   "id": "e4q020",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.4",
+   "difficulty": 3,
+   "stem": "Which IPv6 mechanism allows a host to configure its own address from a router advertisement, without a DHCP server?",
+   "options": [
+    "Link aggregation",
+    "Dynamic DNS",
+    "Stateless address autoconfiguration",
+    "Network address translation"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "SLAAC lets a host build its address from the prefix a router advertises. NAT translates addresses, dynamic DNS updates name records, and link aggregation combines physical links."
+  },
+  {
+   "id": "e4q021",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.5",
+   "difficulty": 3,
+   "stem": "A company hosts a public web server and wants it reachable from the internet while isolated from the internal network. Which design should be used?",
+   "options": [
+    "A VLAN shared with the finance department",
+    "A port forward from the router to the internal LAN",
+    "A static address on the internal switch",
+    "A screened subnet between the external and internal firewalls"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "A screened subnet places publicly reachable hosts in their own segment, so a compromise there does not open the internal network. A plain port forward leaves the server sitting inside the LAN, which is the risk this design exists to avoid."
+  },
+  {
+   "id": "e4q022",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.5",
+   "difficulty": 3,
+   "stem": "Which address does a host use to refer to itself, regardless of its network configuration?",
+   "options": [
+    "0.0.0.0",
+    "169.254.0.1",
+    "127.0.0.1",
+    "255.255.255.255"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "127.0.0.1 is the IPv4 loopback. 169.254.x.x is the self-assigned range used when DHCP fails, 0.0.0.0 means an unspecified address, and 255.255.255.255 is a broadcast."
+  },
+  {
+   "id": "e4q023",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.6",
+   "difficulty": 3,
+   "stem": "Voice calls over a SOHO network break up whenever someone starts a large upload. Which router feature should be configured?",
+   "options": [
+    "Universal Plug and Play",
+    "MAC address filtering",
+    "Quality of service, prioritising voice traffic",
+    "A longer DHCP lease"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "Quality of service reserves capacity for latency-sensitive traffic so a bulk transfer cannot starve it. The other three concern port opening, addressing and access control."
+  },
+  {
+   "id": "e4q024",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.6",
+   "difficulty": 3,
+   "stem": "A technician is advised to disable Universal Plug and Play on a SOHO router. What is the security reason?",
+   "options": [
+    "It shares the administrator password with clients",
+    "It lets software on the network open inbound ports without administrator approval",
+    "It broadcasts the wireless passphrase",
+    "It disables the firewall entirely"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "UPnP allows an application, including malware, to request port forwards automatically, so inbound holes can appear with nobody deciding to make them. It does not disclose credentials or switch the firewall off."
+  },
+  {
+   "id": "e4q025",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.7",
+   "difficulty": 3,
+   "stem": "A technician is told a site uses 5G in the millimetre wave band. What should be expected compared with the sub-6 GHz band?",
+   "options": [
+    "Speeds limited to those of 4G",
+    "Much higher speeds over a much shorter range, blocked easily by walls",
+    "Identical performance with lower power use",
+    "Lower speeds but far better building penetration"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Millimetre wave carries enormous bandwidth but is absorbed by almost anything in its path, so coverage is measured in hundreds of metres outdoors. Sub-6 is the slower, longer-reaching half of 5G."
+  },
+  {
+   "id": "e4q026",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.7",
+   "difficulty": 3,
+   "stem": "Which piece of equipment at a customer's premises marks the boundary between the provider's network and the customer's own network?",
+   "options": [
+    "The demarcation point",
+    "The patch panel",
+    "The core switch",
+    "The wireless access point"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "The demarcation point is where responsibility passes from the provider to the customer, which matters when deciding who should be called about a fault. The other devices are all inside the customer's network."
+  },
+  {
+   "id": "e4q027",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.8",
+   "difficulty": 3,
+   "stem": "A technician wants to confirm whether a slow connection is the local link or the provider's service. Which is the MOST appropriate first measurement?",
+   "options": [
+    "Reinstall the network driver on every machine",
+    "Replace the wireless access point",
+    "Change the DNS servers",
+    "Run a speed test from a wired client directly to the router's provider link"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Testing from a wired client removes wireless from the picture and measures what the provider is actually delivering, which separates the two possibilities before anything is replaced."
+  },
+  {
+   "id": "e4q028",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.8",
+   "difficulty": 3,
+   "stem": "A technician must verify that a fibre patch lead is passing light before troubleshooting further. Which tool is appropriate?",
+   "options": [
+    "A punchdown tool",
+    "A wire stripper",
+    "A crimper",
+    "A visual fault locator"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "A visual fault locator injects visible light into a fibre so breaks and bad connections show up. The other tools all work on copper and would damage fibre."
+  },
+  {
+   "id": "e4q029",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.3",
+   "difficulty": 3,
+   "stem": "Which technology provides internet access to a rural property using a directional antenna aimed at a provider's tower several kilometres away?",
+   "options": [
+    "Long-range fixed wireless",
+    "Bluetooth",
+    "Powerline networking",
+    "NFC"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "Long-range fixed wireless links a property to a provider's tower over a point-to-point radio path. Bluetooth and NFC are short range, and powerline networking works within a building's wiring."
+  },
+  {
+   "id": "e4q030",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.2",
+   "difficulty": 3,
+   "stem": "Which approach separates the control of how traffic is forwarded from the hardware that forwards it, allowing central programmatic management?",
+   "options": [
+    "Link aggregation",
+    "Spanning tree",
+    "Power over Ethernet",
+    "Software defined networking"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Software defined networking splits the control plane from the data plane so policy can be set centrally. PoE carries power, aggregation combines links, and spanning tree prevents loops."
+  },
+  {
+   "id": "e4q031",
+   "kind": "diagram",
+   "domain": "2.0",
+   "objective": "2.3",
+   "difficulty": 4,
+   "stem": "Four access points are shown in an open-plan office, with their coverage overlapping. Using the 2.4 GHz band, assign a channel to each so that no two overlapping access points interfere.",
+   "diagram": "ap-channels",
+   "pairs": [
+    {
+     "left": "A",
+     "right": "Channel 1"
+    },
+    {
+     "left": "B",
+     "right": "Channel 6"
+    },
+    {
+     "left": "C",
+     "right": "Channel 11"
+    },
+    {
+     "left": "D",
+     "right": "Channel 1"
+    }
+   ],
+   "explanation": "Only channels 1, 6 and 11 do not overlap on 2.4 GHz, so three access points in a row take one each and the fourth reuses the channel of the one furthest from it. Access point D is diagonally opposite A, so repeating channel 1 there puts the greatest distance between the two that share it."
+  },
+  {
+   "id": "e4q032",
+   "kind": "diagram",
+   "domain": "2.0",
+   "objective": "2.6",
+   "difficulty": 3,
+   "stem": "The rear panel of a SOHO wireless router is shown below. Identify the connector or control at each lettered position.",
+   "diagram": "router-ports",
+   "pairs": [
+    {
+     "left": "A",
+     "right": "WAN or internet port"
+    },
+    {
+     "left": "B",
+     "right": "LAN switch ports"
+    },
+    {
+     "left": "C",
+     "right": "USB port"
+    },
+    {
+     "left": "D",
+     "right": "Reset button"
+    },
+    {
+     "left": "E",
+     "right": "Power connector"
+    }
+   ],
+   "explanation": "The WAN port is set apart from the group of LAN ports, usually in a different colour, and connecting the provider's modem to a LAN port instead is one of the most common setup mistakes. The recessed reset button restores factory settings, which also clears any configuration already applied."
+  },
+  {
+   "id": "e4q033",
+   "kind": "single",
+   "domain": "2.0",
+   "objective": "2.5",
+   "difficulty": 3,
+   "stem": "A technician configures a workstation to use both IPv4 and IPv6 simultaneously during a migration. What is this arrangement called?",
+   "options": [
+    "Tunnelling",
+    "Network address translation",
+    "Dual stack",
+    "Link-local only"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "Running both protocols side by side on the same interface is dual stack, which is how most migrations are handled. Tunnelling carries one protocol inside the other, and NAT translates addresses."
+  },
+  {
+   "id": "e4q034",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.1",
+   "difficulty": 3,
+   "stem": "A technician must connect a monitor that supports daisy-chaining so a second monitor runs from the first. Which interface supports this?",
+   "options": [
+    "VGA",
+    "DisplayPort with Multi-Stream Transport",
+    "DVI-I",
+    "HDMI"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "DisplayPort's Multi-Stream Transport carries several display streams down one cable so monitors can be chained. HDMI, VGA and DVI each carry a single display to one device."
+  },
+  {
+   "id": "e4q035",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.2",
+   "difficulty": 3,
+   "stem": "Which cable type should be used to carry a video signal from a camera to a recorder over 60 metres with the best resistance to electrical interference in an industrial building?",
+   "options": [
+    "Unshielded twisted pair",
+    "Flat ribbon cable",
+    "Standard USB-A to USB-B",
+    "Fibre optic with media converters"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Fibre carries light and is unaffected by the electrical noise an industrial building produces, and it comfortably exceeds 60 metres. Unshielded copper is the most vulnerable option, ribbon cable is for short internal runs, and USB is limited to a few metres."
+  },
+  {
+   "id": "e4q036",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.2",
+   "difficulty": 3,
+   "stem": "A technician finds a cable with a connector at each end that has a small latch and eight conductors, terminated to the same standard at both ends. What is this?",
+   "options": [
+    "A coaxial jumper",
+    "A straight-through Ethernet patch lead",
+    "A crossover cable",
+    "A rollover console cable"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Matching terminations at both ends make a straight-through patch lead, which is what connects a host to a switch. A crossover swaps the transmit and receive pairs and a rollover reverses the order entirely."
+  },
+  {
+   "id": "e4q037",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.3",
+   "difficulty": 3,
+   "stem": "A workstation has 32 GB of memory installed but the operating system reports only 16 GB usable. Which should the technician check FIRST?",
+   "options": [
+    "Whether a module has failed or is not seated, and whether the firmware reports all modules",
+    "Whether the graphics driver is current",
+    "Whether the monitor supports the resolution",
+    "Whether the drive is full"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "Half the memory missing points at one module not being detected, so the firmware's own count tells you immediately whether the board sees it. Storage and graphics have no bearing on how much memory is reported."
+  },
+  {
+   "id": "e4q038",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.3",
+   "difficulty": 3,
+   "stem": "Which memory technology is soldered directly to a laptop board and optimised for low power consumption?",
+   "options": [
+    "GDDR",
+    "Registered DIMM",
+    "LPDDR",
+    "Fully buffered DIMM"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "Low power DDR is designed for battery devices and is normally soldered down. Registered and fully buffered modules are server memory, and GDDR is graphics memory on a card."
+  },
+  {
+   "id": "e4q039",
+   "kind": "multiple",
+   "domain": "3.0",
+   "objective": "3.4",
+   "difficulty": 3,
+   "stem": "A technician is specifying drives for a network attached storage device that will run continuously. Which two characteristics matter MOST? (Select TWO.)",
+   "options": [
+    "The highest possible sequential read speed",
+    "A workload rating suited to continuous operation",
+    "The smallest physical form factor",
+    "The brightest activity indicator",
+    "Firmware with error recovery control suited to arrays"
+   ],
+   "answer_indexes": [
+    1,
+    4
+   ],
+   "explanation": "Drives built for arrays are rated for continuous duty and limit how long they spend retrying a bad sector, because a long retry makes a controller drop the drive from the array. Raw sequential speed matters far less, and size and indicators are irrelevant."
+  },
+  {
+   "id": "e4q040",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.4",
+   "difficulty": 3,
+   "stem": "Which interface is used for enterprise drives that support higher reliability features and dual-port connections to two controllers?",
+   "options": [
+    "SATA",
+    "SAS",
+    "USB 3.2",
+    "Thunderbolt"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Serial attached SCSI is the enterprise interface with dual porting for redundant paths. SATA is the consumer internal interface, and USB and Thunderbolt are external."
+  },
+  {
+   "id": "e4q041",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.5",
+   "difficulty": 3,
+   "stem": "Which motherboard form factor is smallest and typically offers a single expansion slot?",
+   "options": [
+    "Extended ATX",
+    "ATX",
+    "Mini-ITX",
+    "Micro-ATX"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "Mini-ITX is 170 mm square with one expansion slot. Micro-ATX is larger with up to four, standard ATX larger still, and extended ATX is the largest of the four."
+  },
+  {
+   "id": "e4q042",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.5",
+   "difficulty": 4,
+   "stem": "After enabling a firmware setting to allow a virtual machine host to use hardware acceleration, the technician should verify which related setting is also enabled for nested paging support?",
+   "options": [
+    "Fast startup",
+    "Secure Boot",
+    "The processor's virtualization extensions, including second level address translation",
+    "The integrated graphics share"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "Hardware acceleration for virtual machines depends on the processor's virtualization extensions, and second level address translation is the part that makes guest memory handling efficient. Secure Boot and fast startup concern how the system boots."
+  },
+  {
+   "id": "e4q043",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.6",
+   "difficulty": 3,
+   "stem": "Which device keeps a server running through a brief mains outage and allows a controlled shutdown?",
+   "options": [
+    "A voltage selector switch",
+    "A surge protector",
+    "An uninterruptible power supply",
+    "A power distribution unit"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "A UPS has a battery, which is what carries the load through an outage. A surge protector only clamps spikes, a distribution unit splits a feed, and a voltage selector matches the supply to local mains."
+  },
+  {
+   "id": "e4q044",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.6",
+   "difficulty": 3,
+   "stem": "A technician must power a system drawing 500 W continuously. Which power supply capacity is the MOST sensible choice?",
+   "options": [
+    "1500 W, to be certain",
+    "750 W, leaving headroom for peaks and efficiency",
+    "400 W, because the figure is a maximum",
+    "500 W, matching the load exactly"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Supplies run most efficiently at part load and components draw brief peaks above their average, so roughly 50% headroom is the usual recommendation. Matching exactly leaves nothing for peaks, undersizing causes shutdowns, and grossly oversizing wastes money and runs less efficiently at very low load."
+  },
+  {
+   "id": "e4q045",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.7",
+   "difficulty": 3,
+   "stem": "An office needs a device that prints, scans, copies and faxes from one unit. Which term describes it?",
+   "options": [
+    "Multifunction device",
+    "Thermal label printer",
+    "Impact printer",
+    "Plotter"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "A multifunction device combines those functions in one machine. The other three each do one job."
+  },
+  {
+   "id": "e4q046",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.7",
+   "difficulty": 3,
+   "stem": "Which setting should be enabled so that a ten-page document printed in five copies comes out as five complete sets rather than five copies of page one, then five of page two?",
+   "options": [
+    "Orientation",
+    "Scaling",
+    "Duplex",
+    "Collation"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Collation groups each copy as a complete set. Duplex prints both sides, orientation rotates the page, and scaling resizes it."
+  },
+  {
+   "id": "e4q047",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.8",
+   "difficulty": 3,
+   "stem": "Which laser printer consumable must be replaced when pages begin to show a faint repeating defect at a fixed interval down the page?",
+   "options": [
+    "The paper tray",
+    "The imaging drum or cartridge containing it",
+    "The duplexer",
+    "The network card"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "A defect repeating at a fixed interval corresponds to one rotation of the drum, so the mark is on its surface. Trays, network cards and duplexers do not touch the image."
+  },
+  {
+   "id": "e4q048",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.8",
+   "difficulty": 3,
+   "stem": "A technician is asked to dispose of used laser toner cartridges. What is the correct procedure?",
+   "options": [
+    "Incinerate them on site",
+    "Return them through the manufacturer's or a certified recycling programme",
+    "Place them in general waste",
+    "Empty the toner into a bin and recycle the plastic"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Toner cartridges contain fine powder and electronic components and are covered by recycling programmes for exactly that reason. Opening or burning them releases the powder, which is both a health and an environmental problem."
+  },
+  {
+   "id": "e4q049",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.1",
+   "difficulty": 3,
+   "stem": "Which display measurement, given in nits, is MOST relevant when choosing a monitor for a brightly lit room?",
+   "options": [
+    "Peak brightness",
+    "Colour depth",
+    "Response time",
+    "Resolution"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "Nits measure luminance, so a brighter panel stays readable against ambient light. Resolution, response time and colour depth describe detail, motion and colour range."
+  },
+  {
+   "id": "e4q050",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.2",
+   "difficulty": 3,
+   "stem": "Which connector carries a digital video signal and is keyed so it can only be inserted one way, with a latch that must be pressed to release it?",
+   "options": [
+    "DisplayPort",
+    "3.5 mm TRS",
+    "VGA",
+    "RCA composite"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "DisplayPort connectors commonly have a latch that must be released before removal. VGA uses thumbscrews, and RCA and 3.5 mm are analogue connectors with no latch."
+  },
+  {
+   "id": "e4q051",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.3",
+   "difficulty": 3,
+   "stem": "A system has two memory modules of different speeds installed. What will normally happen?",
+   "options": [
+    "The system will refuse to start",
+    "Each module will run at its own rated speed",
+    "The faster module will be ignored",
+    "Both will run at the speed of the slower module"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "The memory controller runs the whole channel at one speed, so it settles at the slower module's rating. Mixing speeds is usually tolerated; mixing generations is not."
+  },
+  {
+   "id": "e4q052",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.4",
+   "difficulty": 3,
+   "stem": "Which cooling approach moves heat from the processor to a radiator using a pump and coolant?",
+   "options": [
+    "A passive heat sink",
+    "A case intake fan",
+    "A thermal pad",
+    "A closed-loop liquid cooler"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "A closed-loop cooler circulates liquid between a block on the processor and a radiator. A passive heat sink relies on air alone, a case fan moves air through the chassis, and a thermal pad conducts across a gap."
+  },
+  {
+   "id": "e4q053",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.5",
+   "difficulty": 3,
+   "stem": "Which firmware feature verifies the signature of boot files so that unsigned or altered boot code is refused?",
+   "options": [
+    "Fast boot",
+    "Wake on LAN",
+    "Legacy boot",
+    "Secure Boot"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Secure Boot checks signatures before handing control onward. Fast boot shortens the self test, Wake on LAN starts a machine over the network, and legacy boot does the opposite by disabling these checks."
+  },
+  {
+   "id": "e4q054",
+   "kind": "single",
+   "domain": "3.0",
+   "objective": "3.6",
+   "difficulty": 3,
+   "stem": "A technician in an area with frequent brownouts must protect a workstation from damage caused by sustained low voltage. Which device is required?",
+   "options": [
+    "A line-interactive UPS with automatic voltage regulation",
+    "A power distribution unit",
+    "A basic surge protector",
+    "An extension lead with a fuse"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "Automatic voltage regulation corrects sustained under-voltage without draining the battery, which is what a brownout causes. A surge protector only handles spikes in the other direction, and leads and distribution units do not condition power at all."
+  },
+  {
+   "id": "e4q055",
+   "kind": "ordering",
+   "domain": "3.0",
+   "objective": "3.6",
+   "difficulty": 4,
+   "stem": "Place the steps for replacing a desktop power supply in the correct order, from first to last.",
+   "steps": [
+    "Shut down the system, switch off the supply and disconnect it from the mains",
+    "Press and hold the power button to discharge residual power in the system",
+    "Photograph or note where each existing power lead connects",
+    "Disconnect every power lead from the motherboard, drives and cards",
+    "Unscrew and remove the old supply, then fit and secure the new one",
+    "Reconnect each lead using the notes, then power on and confirm the system posts"
+   ],
+   "explanation": "The mains comes off before anything is touched, and holding the power button bleeds the residual charge from the board. Noting the connections before removing them is what makes the rebuild reliable, because modular cables are not interchangeable between supplies."
+  },
+  {
+   "id": "e4q056",
+   "kind": "single",
+   "domain": "4.0",
+   "objective": "4.1",
+   "difficulty": 3,
+   "stem": "Which statement correctly describes how a container differs from a virtual machine?",
+   "options": [
+    "A container shares the host's kernel rather than running its own operating system",
+    "A container includes its own hypervisor",
+    "A container requires more memory than a virtual machine",
+    "A container can only run on bare metal"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "Containers package an application and its dependencies but use the host kernel, which is why they start quickly and use less memory. A virtual machine carries a whole operating system and needs a hypervisor."
+  },
+  {
+   "id": "e4q057",
+   "kind": "single",
+   "domain": "4.0",
+   "objective": "4.1",
+   "difficulty": 3,
+   "stem": "A technician must give a virtual machine direct access to a physical graphics card for rendering work. Which feature is required?",
+   "options": [
+    "More snapshots",
+    "A second virtual network adapter",
+    "Device passthrough on the hypervisor",
+    "A larger virtual disk"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "Passthrough assigns a physical device to one guest so it can drive the hardware directly. Disk size, network adapters and snapshots do not expose hardware to a guest."
+  },
+  {
+   "id": "e4q058",
+   "kind": "single",
+   "domain": "4.0",
+   "objective": "4.1",
+   "difficulty": 3,
+   "stem": "A test virtual machine must be able to reach the internet but must not be reachable from the physical network. Which virtual network mode achieves this?",
+   "options": [
+    "A disconnected adapter",
+    "Host-only with no gateway",
+    "Network address translation behind the host",
+    "Bridged to the physical network"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "NAT lets the guest initiate outbound connections through the host while nothing on the physical network can reach it. Bridging puts it on the network as a peer, and host-only and disconnected adapters both remove internet access."
+  },
+  {
+   "id": "e4q059",
+   "kind": "single",
+   "domain": "4.0",
+   "objective": "4.1",
+   "difficulty": 4,
+   "stem": "A hypervisor host's storage is nearly full although the virtual disks were created as thin provisioned and the guests report plenty of free space. What explains this?",
+   "options": [
+    "Snapshots are automatically deleted and do not use space",
+    "Thin provisioning reserves the full size immediately",
+    "The guests are reporting the host's free space",
+    "Thin disks grow as data is written and do not shrink when files are deleted inside the guest"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "A thin disk expands as blocks are first written and the host cannot tell when the guest later frees them, so usage ratchets upward. Reclaiming it needs a trim or compaction step."
+  },
+  {
+   "id": "e4q060",
+   "kind": "single",
+   "domain": "4.0",
+   "objective": "4.2",
+   "difficulty": 3,
+   "stem": "Which characteristic of cloud storage allows a user to recover a file they deleted or overwrote a week ago?",
+   "options": [
+    "Metered utilisation",
+    "Resource pooling",
+    "Versioning and retention of previous copies",
+    "Rapid elasticity"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "Versioning keeps earlier copies so a deletion or overwrite can be undone. The others describe scaling, shared infrastructure and billing."
+  },
+  {
+   "id": "e4q061",
+   "kind": "multiple",
+   "domain": "4.0",
+   "objective": "4.2",
+   "difficulty": 3,
+   "stem": "A business is moving from on-premises servers to a public cloud. Which two should it expect to change? (Select TWO.)",
+   "options": [
+    "Capital spending on hardware becomes operating spending on service",
+    "It no longer needs to manage user accounts",
+    "Its data automatically becomes compliant with all regulations",
+    "It no longer needs internet connectivity",
+    "Responsibility for the physical security of the servers passes to the provider"
+   ],
+   "answer_indexes": [
+    0,
+    4
+   ],
+   "explanation": "The two real changes are the billing model and who guards the building. Identity management stays the customer's job, compliance is not conferred by a provider, and cloud services make the internet connection more important rather than less."
+  },
+  {
+   "id": "e4q062",
+   "kind": "single",
+   "domain": "4.0",
+   "objective": "4.2",
+   "difficulty": 3,
+   "stem": "Which cloud service model would a company choose if it wants a managed database it can use without installing or patching the database software?",
+   "options": [
+    "Infrastructure as a Service",
+    "Software as a Service",
+    "Platform as a Service",
+    "A private cloud"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "A managed database is a platform service: the provider runs the engine and the customer supplies the data and schema. IaaS would leave the company installing and patching it, and SaaS delivers a finished application rather than a database to build on."
+  },
+  {
+   "id": "e4q063",
+   "kind": "single",
+   "domain": "4.0",
+   "objective": "4.2",
+   "difficulty": 3,
+   "stem": "A company's cloud provider offers a 99.9% monthly availability commitment. What does this document represent?",
+   "options": [
+    "A data processing addendum",
+    "A service level agreement",
+    "A shared responsibility model",
+    "An acceptable use policy"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "A service level agreement states the committed level of service and what happens if it is missed. The others define who secures what, what customers may do, and how personal data is handled."
+  },
+  {
+   "id": "e4q064",
+   "kind": "single",
+   "domain": "4.0",
+   "objective": "4.2",
+   "difficulty": 3,
+   "stem": "Which arrangement would BEST allow staff on low-powered devices to run a demanding engineering application that is installed centrally?",
+   "options": [
+    "Running the application in a container on each device",
+    "Emailing the output files to each user",
+    "Installing the application on each device",
+    "Desktop or application virtualization streamed to the devices"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Streaming the desktop or the application keeps the computing on central hardware and sends only the interface, which is what low-powered endpoints need. Every other option puts the work back on the device."
+  },
+  {
+   "id": "e4q065",
+   "kind": "single",
+   "domain": "4.0",
+   "objective": "4.1",
+   "difficulty": 3,
+   "stem": "A technician must keep a virtual machine running during host maintenance. Which hypervisor feature achieves this?",
+   "options": [
+    "A snapshot of the guest",
+    "Increasing the guest's memory",
+    "Live migration to another host",
+    "Thin provisioning of the disk"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "Live migration moves a running guest to another host without stopping it. A snapshot records a point in time, and provisioning and memory settings do not move a workload."
+  },
+  {
+   "id": "e4q066",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.1",
+   "difficulty": 3,
+   "stem": "A desktop posts and boots, but one memory module is not counted. Moving that module to another slot makes it appear, and the previously working module in that slot then disappears. What should the technician conclude?",
+   "options": [
+    "The power supply is undersized",
+    "The slot is faulty, not the module",
+    "Both modules are faulty",
+    "The processor is failing"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "The fault follows the slot rather than the module, which is what swapping them is designed to reveal. Either module works elsewhere, so neither is bad."
+  },
+  {
+   "id": "e4q067",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.1",
+   "difficulty": 3,
+   "stem": "A technician smells a sharp, acrid odour when a desktop is powered on and the machine immediately loses power. What should be done FIRST?",
+   "options": [
+    "Replace the storage drive",
+    "Disconnect it from the mains and do not power it on again until inspected",
+    "Power it on again to confirm the symptom",
+    "Reinstall the operating system"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "That smell means something has failed electrically, and repeating the attempt risks fire and further damage. Isolating the machine comes before any diagnosis."
+  },
+  {
+   "id": "e4q068",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.1",
+   "difficulty": 4,
+   "stem": "A workstation freezes completely, with no mouse movement and no response to the keyboard, roughly once a day. There is no stop error and nothing in the event log. Which should the technician investigate FIRST?",
+   "options": [
+    "A corrupted printer driver",
+    "The user's browser extensions",
+    "Memory and thermals, using an extended hardware test",
+    "The screen saver settings"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "A hard lock with no stop error and no log entry means the system stopped executing rather than crashing in software, which points at hardware. Drivers and applications normally leave a trace."
+  },
+  {
+   "id": "e4q069",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.2",
+   "difficulty": 3,
+   "stem": "After a power cut, a system boots to a message that the boot configuration data is missing, although the drive is detected and healthy. What is the MOST likely cause?",
+   "options": [
+    "The processor is overheating",
+    "The boot files were corrupted when power was lost",
+    "The memory has failed",
+    "The drive's motor has seized"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Losing power during a write can leave boot files inconsistent, which presents exactly as missing boot configuration on an otherwise healthy drive. A seized motor would stop the drive being detected at all."
+  },
+  {
+   "id": "e4q070",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.2",
+   "difficulty": 3,
+   "stem": "A user says files they saved to a network drive have disappeared, and other users report the same. The server's array shows one drive rebuilding. What should the technician advise?",
+   "options": [
+    "Reformat the array",
+    "Tell users to save again and continue",
+    "Reboot every workstation",
+    "Investigate the array and restore the missing files from backup"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Missing data across several users alongside a rebuilding array means the storage is the common factor, and the authoritative copy of anything lost is the backup. Reformatting destroys what remains."
+  },
+  {
+   "id": "e4q071",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.2",
+   "difficulty": 3,
+   "stem": "An external drive mounts as read-only on a user's machine, although it writes normally on another computer. Which should be checked FIRST?",
+   "options": [
+    "Whether the drive's platters are damaged",
+    "The physical write-protect switch on the enclosure and the mount options on that machine",
+    "Whether the drive has failed",
+    "Whether the drive needs a firmware update"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Writing fine elsewhere proves the drive itself is healthy, so the difference lies in the enclosure's switch or how that machine is mounting it. Hardware failure is ruled out by the second computer."
+  },
+  {
+   "id": "e4q072",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.3",
+   "difficulty": 3,
+   "stem": "A user's two monitors show the desktop in the wrong order, so moving the mouse right moves the pointer to the left-hand screen. What should be adjusted?",
+   "options": [
+    "The video cables' lengths",
+    "The display arrangement in the operating system's display settings",
+    "The graphics card's memory",
+    "The monitors' refresh rates"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "The arrangement tells the system where each screen sits relative to the other, and dragging them into the right order fixes the pointer's behaviour. Nothing physical needs changing."
+  },
+  {
+   "id": "e4q073",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.3",
+   "difficulty": 3,
+   "stem": "A monitor displays 'input not supported' when a computer boots into the operating system, although the firmware screens appear normally. What is the cause?",
+   "options": [
+    "The graphics card has no power",
+    "The monitor's panel has failed",
+    "The video cable is disconnected",
+    "The operating system is set to a resolution or refresh rate the monitor cannot display"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "The firmware screens use a low, universally supported mode, so the picture being lost only once the operating system loads points at its display settings. A dead panel or disconnected cable would show nothing at all."
+  },
+  {
+   "id": "e4q074",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.3",
+   "difficulty": 3,
+   "stem": "A user working in a dark room complains of eye strain and says the screen seems to pulse at low brightness. Which display characteristic is MOST likely responsible?",
+   "options": [
+    "The panel's colour gamut",
+    "The monitor's resolution",
+    "The cable type",
+    "Pulse width modulation used to dim the backlight"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Many displays dim by switching the backlight rapidly on and off, and at low brightness the duty cycle is short enough for sensitive users to perceive it. Gamut, resolution and cabling do not produce flicker."
+  },
+  {
+   "id": "e4q075",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.4",
+   "difficulty": 3,
+   "stem": "A phone's battery drains overnight even when untouched, starting after a system update. Which should the technician check FIRST?",
+   "options": [
+    "Whether the phone needs a new SIM",
+    "Whether the screen protector is loose",
+    "Whether the charging cable is damaged",
+    "Which applications are reporting background battery use since the update"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Battery usage reporting identifies what is running while the phone is idle, which is exactly the question being asked. Cables, protectors and SIMs do not consume power overnight."
+  },
+  {
+   "id": "e4q076",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.4",
+   "difficulty": 3,
+   "stem": "A user reports their phone's rear camera produces blurred photographs while the front camera is sharp. Which should be tried FIRST?",
+   "options": [
+    "Reset the network settings",
+    "Replace the phone's battery",
+    "Clean the rear lens and remove any case covering it",
+    "Replace the display"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "One camera affected and the other not points at that lens, where fingerprints and badly fitting cases are the usual culprits. Battery, network and display have nothing to do with image sharpness."
+  },
+  {
+   "id": "e4q077",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.4",
+   "difficulty": 3,
+   "stem": "A phone becomes unresponsive and will not switch off with the power button. What is the appropriate action?",
+   "options": [
+    "Open the device and disconnect the battery",
+    "Perform the manufacturer's forced restart key combination",
+    "Place it in the freezer",
+    "Let the battery run flat over several days"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Every modern phone has a forced restart combination for exactly this situation, and it does not affect data. Opening a sealed phone risks damage, and extreme cold harms the battery."
+  },
+  {
+   "id": "e4q078",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.5",
+   "difficulty": 3,
+   "stem": "A technician replaces a faulty switch and most devices work, but devices on one VLAN cannot reach anything. Which is the MOST likely cause?",
+   "options": [
+    "The patch leads are the wrong category",
+    "The DNS server has failed",
+    "The VLAN configuration was not applied to the replacement switch",
+    "The devices need rebooting"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "A replacement switch starts with a default configuration, so VLAN assignments and trunk settings have to be reapplied. Cabling and DNS problems would not affect one VLAN specifically."
+  },
+  {
+   "id": "e4q079",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.5",
+   "difficulty": 3,
+   "stem": "A laptop shows a wireless connection with full signal but no internet, and its address begins 169.254. Which is the cause?",
+   "options": [
+    "The DNS server is unreachable",
+    "It associated with the access point but never received a DHCP lease",
+    "The wireless password is wrong",
+    "The laptop's antenna is disconnected"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "A 169.254 address is self-assigned after DHCP fails, and full signal shows the radio link is fine. A wrong password would prevent association, and a DNS problem leaves a valid address in place."
+  },
+  {
+   "id": "e4q080",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.5",
+   "difficulty": 4,
+   "stem": "Staff report that the network slows dramatically every morning at the same time. Which investigation is MOST likely to identify the cause?",
+   "options": [
+    "Change every user's password",
+    "Reinstall the network drivers on all machines",
+    "Check for scheduled tasks such as backups or update distribution running at that hour",
+    "Replace the core switch"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "A slowdown that recurs at a fixed time points at something scheduled rather than a fault, and backups and update distribution are the usual candidates. Replacing hardware that works at other times of day addresses nothing."
+  },
+  {
+   "id": "e4q081",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.5",
+   "difficulty": 3,
+   "stem": "A technician finds that a workstation can reach internal servers but not a particular external website, while other workstations reach it normally. Which should be checked FIRST on that machine?",
+   "options": [
+    "Its monitor cable",
+    "Its local hosts file and DNS cache",
+    "Its memory timings",
+    "Its power supply"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "One site failing from one machine while everything else works points at a local override or a stale cached answer. Hardware faults would not be specific to a single destination."
+  },
+  {
+   "id": "e4q082",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.6",
+   "difficulty": 3,
+   "stem": "A printer's output is consistently too light across the whole page, and shaking the toner cartridge temporarily improves it. What should be done?",
+   "options": [
+    "Replace the fuser",
+    "Replace the network cable",
+    "Reinstall the driver",
+    "Replace the toner cartridge"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Shaking redistributes the last of the toner, which is why it helps briefly and confirms the cartridge is nearly empty. Fusers, cabling and drivers do not change print density."
+  },
+  {
+   "id": "e4q083",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.6",
+   "difficulty": 3,
+   "stem": "A print job appears in the queue, shows as printing, but nothing emerges and no error is displayed. Which should the technician check FIRST?",
+   "options": [
+    "Whether the imaging drum is worn",
+    "Whether the paper is the wrong weight",
+    "Whether the printer is online and the queue is pointed at the right device",
+    "Whether the fuser has failed"
+   ],
+   "answer_indexes": [
+    2
+   ],
+   "explanation": "A job that leaves the queue with nothing printed usually went to a device that is offline or is not the one in front of the user. Consumable faults produce errors or poor output rather than silence."
+  },
+  {
+   "id": "e4q084",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.6",
+   "difficulty": 3,
+   "stem": "An inkjet printer that has not been used for two months produces nothing from the black cartridge, which is full. What is the MOST likely cause?",
+   "options": [
+    "Dried ink has blocked the print head nozzles",
+    "The printer needs a firmware update",
+    "The cartridge is counterfeit",
+    "The paper tray is empty"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "Inkjet nozzles dry out during long idle periods, which is why a full cartridge can produce nothing. The cleaning cycle is designed to clear it."
+  },
+  {
+   "id": "e4q085",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.1",
+   "difficulty": 3,
+   "stem": "A technician wants to rule out the power supply as the cause of a dead desktop without a tester. Which approach is MOST appropriate?",
+   "options": [
+    "Measure the mains voltage at the outlet only",
+    "Replace the memory first",
+    "Run the system with the side panel removed",
+    "Substitute a known-good supply of adequate wattage and retest"
+   ],
+   "answer_indexes": [
+    3
+   ],
+   "explanation": "Substituting a known-good part is the definitive test when no tester is available, because it changes exactly one variable. Measuring the outlet says nothing about the supply, and replacing unrelated parts is guesswork."
+  },
+  {
+   "id": "e4q086",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.3",
+   "difficulty": 3,
+   "stem": "A technician connects a laptop to a conference room display by HDMI and gets a picture, but it is cropped so the edges of the desktop are off screen. Which setting should be adjusted?",
+   "options": [
+    "The laptop's audio output",
+    "The display's overscan or aspect setting",
+    "The HDMI cable length",
+    "The laptop's battery profile"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Televisions and some displays apply overscan, which cuts off the edges of a computer image, and turning it off or selecting a one-to-one pixel mode restores them. Cable length and audio settings do not crop the picture."
+  },
+  {
+   "id": "e4q087",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.4",
+   "difficulty": 3,
+   "stem": "A tablet charges only when the cable is held firmly, and a different cable behaves the same way. What is the MOST likely cause?",
+   "options": [
+    "The charging port's contacts or solder joints are damaged",
+    "The battery has failed",
+    "The charger is underpowered",
+    "The tablet needs a software update"
+   ],
+   "answer_indexes": [
+    0
+   ],
+   "explanation": "Two cables behaving identically moves the fault to the port on the device. A failed battery would not depend on physical pressure, and an underpowered charger would charge slowly rather than intermittently."
+  },
+  {
+   "id": "e4q088",
+   "kind": "single",
+   "domain": "5.0",
+   "objective": "5.2",
+   "difficulty": 3,
+   "stem": "Which indication would lead a technician to replace a mechanical drive immediately rather than monitor it?",
+   "options": [
+    "The drive being nearly full",
+    "A repeated clicking or grinding noise from the drive",
+    "A single reallocated sector reported months ago",
+    "The drive being more than three years old"
+   ],
+   "answer_indexes": [
+    1
+   ],
+   "explanation": "Mechanical noise means the heads or motor are failing and the drive can stop entirely at any moment. Age, capacity and one historical reallocation are not on their own reasons to replace a drive."
+  },
+  {
+   "id": "e4q089",
+   "kind": "matching",
+   "domain": "5.0",
+   "objective": "5.1",
+   "difficulty": 4,
+   "stem": "Match each symptom to the component MOST likely responsible.",
+   "pairs": [
+    {
+     "left": "Continuous beeping and no display at power on",
+     "right": "Memory not seated or failed"
+    },
+    {
+     "left": "Settings and clock lost whenever unplugged overnight",
+     "right": "CMOS battery"
+    },
+    {
+     "left": "Shutdown after a few minutes under load",
+     "right": "Processor cooling"
+    },
+    {
+     "left": "Bulging cylindrical components near the socket",
+     "right": "Motherboard capacitors"
+    },
+    {
+     "left": "Restarts only when the system is working hard",
+     "right": "Power supply"
+    }
+   ],
+   "explanation": "Each of these maps to one component because of when it appears. Faults that show only under load point at power or heat, faults present from the instant of power-on point at what the self test checks first, and anything lost while unplugged points at the battery that maintains it."
+  },
+  {
+   "id": "e4q090",
+   "kind": "ordering",
+   "domain": "5.0",
+   "objective": "5.4",
+   "difficulty": 4,
+   "stem": "A phone has been dropped in water and recovered. Place the correct actions in order, from first to last.",
+   "steps": [
+    "Take the phone out of the water and power it off immediately",
+    "Remove the case, and the SIM tray to open the compartment",
+    "Dry the outside and shake the water gently from the ports",
+    "Leave it to dry thoroughly in a warm, dry place, without applying direct heat",
+    "Have the board professionally cleaned if the phone was submerged or shows corrosion",
+    "Only then attempt to charge or power it on, and check the ports for moisture first"
+   ],
+   "explanation": "Power comes off first because current through wet circuitry is what causes the damage, and charging is left until last for the same reason. Direct heat warps components and adhesive, and rice does nothing for moisture already inside the device."
+  }
+ ]
+}

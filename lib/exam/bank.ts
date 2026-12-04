@@ -1,6 +1,7 @@
 import exam1 from "@/content/exams/core1-exam-1.json";
 import exam2 from "@/content/exams/core1-exam-2.json";
 import exam3 from "@/content/exams/core1-exam-3.json";
+import exam4 from "@/content/exams/core1-exam-4.json";
 import { DOMAINS, domain as findDomain } from "./core1.ts";
 import { present, interpret, type Answerable, type Submitted } from "./select.ts";
 import { grade } from "./grade.ts";
@@ -40,7 +41,7 @@ export interface Bank {
   questions: BankQuestion[];
 }
 
-const ALL = [exam1, exam2, exam3] as unknown as Bank[];
+const ALL = [exam1, exam2, exam3, exam4] as unknown as Bank[];
 
 /** Every paper, including retired ones. Marking an old attempt needs these. */
 export const BANKS: Bank[] = ALL;
