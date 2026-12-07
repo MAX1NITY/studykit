@@ -118,6 +118,12 @@ export default async function PrepPage() {
           >
             Sit the practice exam
           </Link>
+          <Link
+            href="/prep/cram"
+            className="rounded-sm border border-rule px-4 py-2.5 text-[14px] font-medium"
+          >
+            Cram sheet
+          </Link>
         </div>
 
         {/* ------------------------------------------------------------- domains */}
