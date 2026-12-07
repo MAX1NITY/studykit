@@ -20,8 +20,15 @@ import { BANKS } from "../lib/exam/bank.ts";
 
 const words = (s) => s.trim().split(/\s+/).length;
 
-/** Share of questions whose correct option may be the longest. */
+/**
+ * Share of questions whose correct option may be the longest, or the
+ * shortest. Both are guarded, because over-correcting the original fault
+ * just inverts it: a paper where the correct answer is reliably the
+ * shortest is exactly as guessable as one where it is reliably the
+ * longest. With four options, chance puts each at roughly a quarter.
+ */
 const LONGEST_SHARE = 0.42;
+const SHORTEST_SHARE = 0.42;
 /** A correct option this much longer than the distractor mean is a tell. */
 const SKEW_RATIO = 1.4;
 const SKEW_WORDS = 4;
@@ -31,6 +38,7 @@ const papers = BANKS.filter((b) => !b.frozen);
 for (const exam of papers) {
   const mcqs = exam.questions.filter((q) => q.options && q.answer_indexes);
   let longest = 0;
+  let shortest = 0;
 
   for (const q of mcqs) {
     const lengths = q.options.map(words);
@@ -38,6 +46,7 @@ for (const exam of papers) {
     const wrong = lengths.filter((_, i) => !q.answer_indexes.includes(i));
 
     if (right > Math.max(...wrong)) longest += 1;
+    if (right < Math.min(...wrong)) shortest += 1;
 
     const mean = wrong.reduce((a, b) => a + b, 0) / wrong.length;
     assert.ok(
@@ -58,7 +67,20 @@ for (const exam of papers) {
       `should not beat guessing.`,
   );
 
-  console.log(`  ${exam.id}: longest-is-correct ${Math.round(share * 100)}%`);
+  const shortShare = shortest / mcqs.length;
+  assert.ok(
+    shortShare <= SHORTEST_SHARE,
+    `${exam.id}: the correct option is the shortest in ${shortest}/` +
+      `${mcqs.length} questions (${Math.round(shortShare * 100)}%), above ` +
+      `the ${Math.round(SHORTEST_SHARE * 100)}% limit. Trimming the correct ` +
+      `answer too hard just inverts the tell.`,
+  );
+
+  console.log(
+    `  ${exam.id}: longest ${Math.round(share * 100)}%, ` +
+      `shortest ${Math.round(shortShare * 100)}%, ` +
+      `neither ${Math.round((1 - share - shortShare) * 100)}%`,
+  );
 }
 
 const frozen = BANKS.length - papers.length;

@@ -12,6 +12,10 @@ const BOX =
 const LINE = 'stroke="currentColor" stroke-width="1.5" fill="none"';
 const LABEL =
   'fill="currentColor" font-size="11" font-family="ui-sans-serif, system-ui, sans-serif" text-anchor="middle"';
+/** The same as LABEL but ranged left, for a caption beside a drawing. */
+const LABEL_LEFT =
+  'fill="currentColor" font-size="11" font-family="ui-sans-serif, system-ui, sans-serif" text-anchor="start"';
+
 const MARK =
   'fill="currentColor" font-size="12" font-weight="600" font-family="ui-monospace, monospace" text-anchor="middle"';
 
@@ -366,6 +370,97 @@ const STORAGE_BAY = `<svg viewBox="0 0 660 400" xmlns="http://www.w3.org/2000/sv
   ${marker(479, 378, "E")}
 </svg>`;
 
+/*
+ * Four array layouts, drawn as blocks on drives. Reading a layout is the
+ * knowledge the RAID table only summarises: identical blocks side by side are
+ * a mirror, alternating blocks are a stripe, and a parity block per row is
+ * what distinguishes RAID 5 from either.
+ */
+const RAID_LAYOUTS = `<svg viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four RAID layouts showing data and parity blocks across their drives">
+  <!-- A: two drives, blocks alternating between them -->
+  <text x="40" y="34" ${LABEL_LEFT}>Layout A</text>
+  <rect x="40" y="44" width="68" height="100" ${BOX}/>
+  <rect x="124" y="44" width="68" height="100" ${BOX}/>
+  <text x="74" y="72" ${LABEL}>D1</text><text x="158" y="72" ${LABEL}>D2</text>
+  <text x="74" y="102" ${LABEL}>D3</text><text x="158" y="102" ${LABEL}>D4</text>
+  <text x="74" y="132" ${LABEL}>D5</text><text x="158" y="132" ${LABEL}>D6</text>
+  ${marker(116, 178, "A")}
+
+  <!-- B: two drives, the same blocks on each -->
+  <text x="300" y="34" ${LABEL_LEFT}>Layout B</text>
+  <rect x="300" y="44" width="68" height="100" ${BOX}/>
+  <rect x="384" y="44" width="68" height="100" ${BOX}/>
+  <text x="334" y="72" ${LABEL}>D1</text><text x="418" y="72" ${LABEL}>D1</text>
+  <text x="334" y="102" ${LABEL}>D2</text><text x="418" y="102" ${LABEL}>D2</text>
+  <text x="334" y="132" ${LABEL}>D3</text><text x="418" y="132" ${LABEL}>D3</text>
+  ${marker(376, 178, "B")}
+
+  <!-- C: three drives, one parity block in every row, rotating -->
+  <text x="40" y="254" ${LABEL_LEFT}>Layout C</text>
+  <rect x="40" y="264" width="62" height="100" ${BOX}/>
+  <rect x="112" y="264" width="62" height="100" ${BOX}/>
+  <rect x="184" y="264" width="62" height="100" ${BOX}/>
+  <text x="71" y="292" ${LABEL}>D1</text><text x="143" y="292" ${LABEL}>D2</text><text x="215" y="292" ${LABEL}>P</text>
+  <text x="71" y="322" ${LABEL}>D3</text><text x="143" y="322" ${LABEL}>P</text><text x="215" y="322" ${LABEL}>D4</text>
+  <text x="71" y="352" ${LABEL}>P</text><text x="143" y="352" ${LABEL}>D5</text><text x="215" y="352" ${LABEL}>D6</text>
+  ${marker(143, 398, "C")}
+
+  <!-- D: four drives as two mirrored pairs, striped across the pairs -->
+  <text x="300" y="254" ${LABEL_LEFT}>Layout D</text>
+  <rect x="300" y="264" width="62" height="100" ${BOX}/>
+  <rect x="372" y="264" width="62" height="100" ${BOX}/>
+  <rect x="470" y="264" width="62" height="100" ${BOX}/>
+  <rect x="542" y="264" width="62" height="100" ${BOX}/>
+  <text x="331" y="292" ${LABEL}>D1</text><text x="403" y="292" ${LABEL}>D1</text>
+  <text x="501" y="292" ${LABEL}>D2</text><text x="573" y="292" ${LABEL}>D2</text>
+  <text x="331" y="322" ${LABEL}>D3</text><text x="403" y="322" ${LABEL}>D3</text>
+  <text x="501" y="322" ${LABEL}>D4</text><text x="573" y="322" ${LABEL}>D4</text>
+  <text x="331" y="352" ${LABEL}>D5</text><text x="403" y="352" ${LABEL}>D5</text>
+  <text x="501" y="352" ${LABEL}>D6</text><text x="573" y="352" ${LABEL}>D6</text>
+  <path d="M300 378 L434 378" ${LINE}/>
+  <path d="M470 378 L604 378" ${LINE}/>
+  <text x="367" y="396" ${LABEL}>pair</text>
+  <text x="537" y="396" ${LABEL}>pair</text>
+  ${marker(452, 432, "D")}
+</svg>`;
+
+const PSU_CONNECTORS = `<svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five power supply connectors with their pin counts, at five lettered positions">
+  <!-- A: 24 pin, two rows of twelve -->
+  <rect x="30" y="50" width="150" height="46" ${BOX}/>
+  <path d="M42 62 h126 M42 84 h126" ${LINE} stroke-dasharray="6 4.5"/>
+  <text x="105" y="120" ${LABEL}>24 pins</text>
+  ${marker(105, 156, "A")}
+
+  <!-- B: 8 pin, two rows of four, square body -->
+  <rect x="236" y="50" width="76" height="46" ${BOX}/>
+  <path d="M248 62 h52 M248 84 h52" ${LINE} stroke-dasharray="6 7"/>
+  <text x="274" y="120" ${LABEL}>8 pins, one block</text>
+  ${marker(274, 156, "B")}
+
+  <!-- C: 6+2, drawn as a six block with a detachable two beside it -->
+  <rect x="396" y="50" width="58" height="46" ${BOX}/>
+  <rect x="460" y="50" width="26" height="46" ${BOX}/>
+  <path d="M406 62 h38 M406 84 h38" ${LINE} stroke-dasharray="6 7"/>
+  <path d="M468 62 h10 M468 84 h10" ${LINE}/>
+  <text x="441" y="120" ${LABEL}>6 pins plus a detachable 2</text>
+  ${marker(441, 156, "C")}
+
+  <!-- D: SATA power, the flat wide L-shaped shell -->
+  <path d="M60 220 h130 v26 h-124 l-6 -8 z" ${LINE}/>
+  <path d="M72 228 h104" ${LINE} stroke-dasharray="4 5"/>
+  <text x="125" y="272" ${LABEL}>Flat and wide, 15 contacts</text>
+  ${marker(125, 300, "D")}
+
+  <!-- E: Molex, four large round pins in one row -->
+  <path d="M330 216 h104 l-8 34 h-88 z" ${LINE}/>
+  <circle cx="348" cy="233" r="6" ${BOX}/>
+  <circle cx="370" cy="233" r="6" ${BOX}/>
+  <circle cx="392" cy="233" r="6" ${BOX}/>
+  <circle cx="414" cy="233" r="6" ${BOX}/>
+  <text x="382" y="272" ${LABEL}>4 large round pins</text>
+  ${marker(382, 300, "E")}
+</svg>`;
+
 export const DIAGRAMS: Record<string, string> = {
   "soho-topology": SOHO,
   motherboard: MOTHERBOARD,
@@ -377,6 +472,8 @@ export const DIAGRAMS: Record<string, string> = {
   "router-ports": ROUTER_PORTS,
   "cable-run": CABLE_RUN,
   "storage-bay": STORAGE_BAY,
+  "raid-layouts": RAID_LAYOUTS,
+  "psu-connectors": PSU_CONNECTORS,
 };
 
 export function diagram(name: string | null | undefined): string | null {
