@@ -1,5 +1,6 @@
 {
  "id": "core1-exam-1",
+ "frozen": true,
  "title": "Core 1 Practice Exam 1",
  "exam": "220-1201",
  "minutes": 90,

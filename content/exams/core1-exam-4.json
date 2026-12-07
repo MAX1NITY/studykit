@@ -176,10 +176,10 @@
    "difficulty": 3,
    "stem": "A user's phone reports it cannot connect to the mobile network after travelling abroad, and the technician finds data roaming is switched off. What is the consequence of enabling it?",
    "options": [
-    "The phone's wireless will be disabled",
-    "The phone will stop receiving calls",
-    "The phone's storage will be erased",
-    "The phone will use foreign networks for data, which may incur roaming charges"
+    "It erases stored data before joining an unfamiliar carrier network",
+    "It stops receiving calls and text messages while outside the country",
+    "It restricts the phone to wireless networks until it returns home",
+    "It uses foreign carriers for data, usually at additional roaming rates"
    ],
    "answer_indexes": [
     3
@@ -194,13 +194,13 @@
    "difficulty": 3,
    "stem": "A technician must replace a laptop's thermal paste after cleaning the heat sink. Where should the paste be applied?",
    "options": [
-    "Spread thickly across the whole heat sink",
-    "Into the socket contacts",
-    "On the fan blades",
-    "A small amount on the bare processor die or heat spreader"
+    "A light coating applied to the cooler's fan blades",
+    "A small amount worked into the socket's contact pins",
+    "A thin layer on the processor's bare die or heat spreader",
+    "A thick layer spread across the whole surface of the heat sink"
    ],
    "answer_indexes": [
-    3
+    2
    ],
    "explanation": "Paste fills the microscopic gap between the chip and the heat sink, so a small quantity on the chip is correct and excess insulates rather than conducts. Paste in a socket or on a fan causes damage and achieves nothing."
   },
@@ -322,13 +322,13 @@
    "difficulty": 3,
    "stem": "Clients on a remote subnet receive no addresses, while clients on the same subnet as the DHCP server do. Which is MOST likely missing?",
    "options": [
-    "A second DNS server",
-    "A static route on each client",
     "A DHCP relay agent on the remote subnet's router",
-    "A faster switch"
+    "A static route to the DHCP server on each client",
+    "A second DNS server addressed on the remote subnet",
+    "A faster switch between the two subnets"
    ],
    "answer_indexes": [
-    2
+    0
    ],
    "explanation": "DHCP discovery is broadcast and routers do not forward broadcasts, so a remote subnet needs a relay agent to pass requests to the server. Name services and client routes do not affect address leasing."
   },
@@ -340,10 +340,10 @@
    "difficulty": 4,
    "stem": "A technician changes a web server's address and updates its DNS A record, but many users still reach the old address for several hours. Which setting explains this?",
    "options": [
-    "The record's time to live, which controls how long resolvers cache it",
-    "The domain's registrar lock",
-    "The record's priority value",
-    "The server's subnet mask"
+    "The record's time to live, which governs how long resolvers cache it",
+    "The server's subnet mask, which governs its local network size",
+    "The domain's registrar lock, which prevents unauthorised transfers",
+    "The record's priority value, which governs which server answers first"
    ],
    "answer_indexes": [
     0
@@ -430,13 +430,13 @@
    "difficulty": 3,
    "stem": "A technician is advised to disable Universal Plug and Play on a SOHO router. What is the security reason?",
    "options": [
-    "It shares the administrator password with clients",
-    "It lets software on the network open inbound ports without administrator approval",
-    "It broadcasts the wireless passphrase",
-    "It disables the firewall entirely"
+    "It lets software open inbound ports without an administrator approving it",
+    "It shares the administrator password with every client on the network",
+    "It broadcasts the wireless passphrase to any device that requests it",
+    "It disables the firewall whenever a new client joins the network"
    ],
    "answer_indexes": [
-    1
+    0
    ],
    "explanation": "UPnP allows an application, including malware, to request port forwards automatically, so inbound holes can appear with nobody deciding to make them. It does not disclose credentials or switch the firewall off."
   },
@@ -448,13 +448,13 @@
    "difficulty": 3,
    "stem": "A technician is told a site uses 5G in the millimetre wave band. What should be expected compared with the sub-6 GHz band?",
    "options": [
-    "Speeds limited to those of 4G",
-    "Much higher speeds over a much shorter range, blocked easily by walls",
-    "Identical performance with lower power use",
-    "Lower speeds but far better building penetration"
+    "Much higher speeds over a far shorter range, blocked easily by walls",
+    "Lower speeds over a far longer range, with better building penetration",
+    "Speeds limited to those of 4G, with the same coverage footprint",
+    "Identical speeds and range, with noticeably lower power consumption"
    ],
    "answer_indexes": [
-    1
+    0
    ],
    "explanation": "Millimetre wave carries enormous bandwidth but is absorbed by almost anything in its path, so coverage is measured in hundreds of metres outdoors. Sub-6 is the slower, longer-reaching half of 5G."
   },
@@ -484,13 +484,13 @@
    "difficulty": 3,
    "stem": "A technician wants to confirm whether a slow connection is the local link or the provider's service. Which is the MOST appropriate first measurement?",
    "options": [
-    "Reinstall the network driver on every machine",
-    "Replace the wireless access point",
-    "Change the DNS servers",
-    "Run a speed test from a wired client directly to the router's provider link"
+    "Replace the wireless access point and retest from the same desk",
+    "Change the DNS servers issued to clients and retest the connection",
+    "Run a speed test from a wired client directly at the router",
+    "Reinstall the network driver on every affected machine and retest"
    ],
    "answer_indexes": [
-    3
+    2
    ],
    "explanation": "Testing from a wired client removes wireless from the picture and measures what the provider is actually delivering, which separates the two possibilities before anything is replaced."
   },
@@ -688,13 +688,13 @@
    "difficulty": 3,
    "stem": "A workstation has 32 GB of memory installed but the operating system reports only 16 GB usable. Which should the technician check FIRST?",
    "options": [
-    "Whether a module has failed or is not seated, and whether the firmware reports all modules",
-    "Whether the graphics driver is current",
-    "Whether the monitor supports the resolution",
-    "Whether the drive is full"
+    "Whether the graphics driver is current and reserving system memory",
+    "Whether the monitor supports the resolution the system is using",
+    "Whether the drive is full and paging has been disabled",
+    "Whether the firmware reports all modules, and whether one is unseated"
    ],
    "answer_indexes": [
-    0
+    3
    ],
    "explanation": "Half the memory missing points at one module not being detected, so the firmware's own count tells you immediately whether the board sees it. Storage and graphics have no bearing on how much memory is reported."
   },
@@ -780,13 +780,13 @@
    "difficulty": 4,
    "stem": "After enabling a firmware setting to allow a virtual machine host to use hardware acceleration, the technician should verify which related setting is also enabled for nested paging support?",
    "options": [
-    "Fast startup",
-    "Secure Boot",
-    "The processor's virtualization extensions, including second level address translation",
-    "The integrated graphics share"
+    "The processor's virtualization extensions, including nested paging support",
+    "The integrated graphics share, which reserves memory for display use",
+    "Secure Boot, which verifies the signature of the boot files",
+    "Fast startup, which shortens the firmware's power-on self test"
    ],
    "answer_indexes": [
-    2
+    0
    ],
    "explanation": "Hardware acceleration for virtual machines depends on the processor's virtualization extensions, and second level address translation is the part that makes guest memory handling efficient. Secure Boot and fast startup concern how the system boots."
   },
@@ -870,13 +870,13 @@
    "difficulty": 3,
    "stem": "Which laser printer consumable must be replaced when pages begin to show a faint repeating defect at a fixed interval down the page?",
    "options": [
-    "The paper tray",
-    "The imaging drum or cartridge containing it",
-    "The duplexer",
-    "The network card"
+    "The duplexer, or the rollers that reverse the sheet",
+    "The network card, or the cable connecting it",
+    "The imaging drum, or the cartridge that contains it",
+    "The paper tray, or the separation pad inside it"
    ],
    "answer_indexes": [
-    1
+    2
    ],
    "explanation": "A defect repeating at a fixed interval corresponds to one rotation of the drum, so the mark is on its surface. Trays, network cards and duplexers do not touch the image."
   },
@@ -1031,13 +1031,13 @@
    "difficulty": 3,
    "stem": "Which statement correctly describes how a container differs from a virtual machine?",
    "options": [
-    "A container shares the host's kernel rather than running its own operating system",
-    "A container includes its own hypervisor",
-    "A container requires more memory than a virtual machine",
-    "A container can only run on bare metal"
+    "A container runs only on bare metal, never on a hosted system",
+    "A container shares the host's kernel instead of running its own",
+    "A container carries its own hypervisor instead of using the host's",
+    "A container needs more memory than an equivalent virtual machine"
    ],
    "answer_indexes": [
-    0
+    1
    ],
    "explanation": "Containers package an application and its dependencies but use the host kernel, which is why they start quickly and use less memory. A virtual machine carries a whole operating system and needs a hypervisor."
   },
@@ -1085,10 +1085,10 @@
    "difficulty": 4,
    "stem": "A hypervisor host's storage is nearly full although the virtual disks were created as thin provisioned and the guests report plenty of free space. What explains this?",
    "options": [
-    "Snapshots are automatically deleted and do not use space",
-    "Thin provisioning reserves the full size immediately",
-    "The guests are reporting the host's free space",
-    "Thin disks grow as data is written and do not shrink when files are deleted inside the guest"
+    "Thin disks reserve their full declared size the moment they are created",
+    "Snapshots are removed automatically and never consume host storage",
+    "The guests are reporting the host's free space rather than their own",
+    "Thin disks grow when written to and do not shrink when files are deleted"
    ],
    "answer_indexes": [
     3
@@ -1103,13 +1103,13 @@
    "difficulty": 3,
    "stem": "Which characteristic of cloud storage allows a user to recover a file they deleted or overwrote a week ago?",
    "options": [
-    "Metered utilisation",
-    "Resource pooling",
-    "Versioning and retention of previous copies",
-    "Rapid elasticity"
+    "Versioning, which retains previous copies of a file",
+    "Metered utilisation, which bills for what is consumed",
+    "Rapid elasticity, which adds capacity as demand rises",
+    "Resource pooling, which shares infrastructure between tenants"
    ],
    "answer_indexes": [
-    2
+    0
    ],
    "explanation": "Versioning keeps earlier copies so a deletion or overwrite can be undone. The others describe scaling, shared infrastructure and billing."
   },
@@ -1121,11 +1121,11 @@
    "difficulty": 3,
    "stem": "A business is moving from on-premises servers to a public cloud. Which two should it expect to change? (Select TWO.)",
    "options": [
-    "Capital spending on hardware becomes operating spending on service",
-    "It no longer needs to manage user accounts",
-    "Its data automatically becomes compliant with all regulations",
-    "It no longer needs internet connectivity",
-    "Responsibility for the physical security of the servers passes to the provider"
+    "Responsibility for the physical security of the servers passes to the provider",
+    "Data stored in the cloud becomes compliant with every applicable regulation",
+    "Responsibility for creating and removing user accounts passes to the provider",
+    "Internet connectivity stops being required for staff to reach the servers",
+    "Capital spending on hardware becomes operating spending on service"
    ],
    "answer_indexes": [
     0,
@@ -1231,13 +1231,13 @@
    "difficulty": 3,
    "stem": "A technician smells a sharp, acrid odour when a desktop is powered on and the machine immediately loses power. What should be done FIRST?",
    "options": [
-    "Replace the storage drive",
-    "Disconnect it from the mains and do not power it on again until inspected",
-    "Power it on again to confirm the symptom",
-    "Reinstall the operating system"
+    "Power it on again to confirm the symptom is repeatable",
+    "Reinstall the operating system and monitor the machine's temperature",
+    "Disconnect it from the mains and leave it off until inspected",
+    "Replace the storage drive and test whether the smell returns"
    ],
    "answer_indexes": [
-    1
+    2
    ],
    "explanation": "That smell means something has failed electrically, and repeating the attempt risks fire and further damage. Isolating the machine comes before any diagnosis."
   },
@@ -1249,13 +1249,13 @@
    "difficulty": 4,
    "stem": "A workstation freezes completely, with no mouse movement and no response to the keyboard, roughly once a day. There is no stop error and nothing in the event log. Which should the technician investigate FIRST?",
    "options": [
-    "A corrupted printer driver",
-    "The user's browser extensions",
+    "The user's browser extensions, by disabling them one at a time",
     "Memory and thermals, using an extended hardware test",
-    "The screen saver settings"
+    "The printer driver, using the manufacturer's diagnostic tool",
+    "The screen saver settings, by reverting them to the defaults"
    ],
    "answer_indexes": [
-    2
+    1
    ],
    "explanation": "A hard lock with no stop error and no log entry means the system stopped executing rather than crashing in software, which points at hardware. Drivers and applications normally leave a trace."
   },
@@ -1267,13 +1267,13 @@
    "difficulty": 3,
    "stem": "After a power cut, a system boots to a message that the boot configuration data is missing, although the drive is detected and healthy. What is the MOST likely cause?",
    "options": [
-    "The processor is overheating",
-    "The boot files were corrupted when power was lost",
-    "The memory has failed",
-    "The drive's motor has seized"
+    "The memory failed during the outage and lost its contents",
+    "The processor overheated while the system was without cooling",
+    "The drive's motor seized when power was removed abruptly",
+    "The boot files were corrupted when power was lost mid-write"
    ],
    "answer_indexes": [
-    1
+    3
    ],
    "explanation": "Losing power during a write can leave boot files inconsistent, which presents exactly as missing boot configuration on an otherwise healthy drive. A seized motor would stop the drive being detected at all."
   },
@@ -1285,13 +1285,13 @@
    "difficulty": 3,
    "stem": "A user says files they saved to a network drive have disappeared, and other users report the same. The server's array shows one drive rebuilding. What should the technician advise?",
    "options": [
-    "Reformat the array",
-    "Tell users to save again and continue",
-    "Reboot every workstation",
-    "Investigate the array and restore the missing files from backup"
+    "Reboot every workstation to clear their cached drive mappings",
+    "Investigate the array and restore the missing files from backup",
+    "Ask users to save their work again and continue monitoring",
+    "Reformat the array and recreate the shares from scratch"
    ],
    "answer_indexes": [
-    3
+    1
    ],
    "explanation": "Missing data across several users alongside a rebuilding array means the storage is the common factor, and the authoritative copy of anything lost is the backup. Reformatting destroys what remains."
   },
@@ -1303,13 +1303,13 @@
    "difficulty": 3,
    "stem": "An external drive mounts as read-only on a user's machine, although it writes normally on another computer. Which should be checked FIRST?",
    "options": [
-    "Whether the drive's platters are damaged",
-    "The physical write-protect switch on the enclosure and the mount options on that machine",
-    "Whether the drive has failed",
-    "Whether the drive needs a firmware update"
+    "The drive's platters, which may be damaged beyond writing",
+    "The drive itself, which has probably failed and needs replacing",
+    "The drive's firmware, which may need updating for this host",
+    "The enclosure's write-protect switch, and how that machine mounts it"
    ],
    "answer_indexes": [
-    1
+    3
    ],
    "explanation": "Writing fine elsewhere proves the drive itself is healthy, so the difference lies in the enclosure's switch or how that machine is mounting it. Hardware failure is ruled out by the second computer."
   },
@@ -1321,13 +1321,13 @@
    "difficulty": 3,
    "stem": "A user's two monitors show the desktop in the wrong order, so moving the mouse right moves the pointer to the left-hand screen. What should be adjusted?",
    "options": [
-    "The video cables' lengths",
     "The display arrangement in the operating system's display settings",
-    "The graphics card's memory",
-    "The monitors' refresh rates"
+    "The refresh rates configured for each of the two monitors",
+    "The amount of memory available on the graphics card",
+    "The lengths of the video cables running to each monitor"
    ],
    "answer_indexes": [
-    1
+    0
    ],
    "explanation": "The arrangement tells the system where each screen sits relative to the other, and dragging them into the right order fixes the pointer's behaviour. Nothing physical needs changing."
   },
@@ -1339,13 +1339,13 @@
    "difficulty": 3,
    "stem": "A monitor displays 'input not supported' when a computer boots into the operating system, although the firmware screens appear normally. What is the cause?",
    "options": [
-    "The graphics card has no power",
-    "The monitor's panel has failed",
-    "The video cable is disconnected",
-    "The operating system is set to a resolution or refresh rate the monitor cannot display"
+    "The operating system is set to a mode the monitor cannot display",
+    "The graphics card loses power when the operating system loads",
+    "The video cable is disconnected once the system finishes booting",
+    "The monitor's panel has failed and shows only firmware output"
    ],
    "answer_indexes": [
-    3
+    0
    ],
    "explanation": "The firmware screens use a low, universally supported mode, so the picture being lost only once the operating system loads points at its display settings. A dead panel or disconnected cable would show nothing at all."
   },
@@ -1357,13 +1357,13 @@
    "difficulty": 3,
    "stem": "A user working in a dark room complains of eye strain and says the screen seems to pulse at low brightness. Which display characteristic is MOST likely responsible?",
    "options": [
-    "The panel's colour gamut",
-    "The monitor's resolution",
-    "The cable type",
-    "Pulse width modulation used to dim the backlight"
+    "The cable type, which is analogue rather than digital",
+    "The monitor's resolution, which is higher than the source",
+    "Pulse width modulation, used to dim the backlight",
+    "The panel's colour gamut, which is wider than the content"
    ],
    "answer_indexes": [
-    3
+    2
    ],
    "explanation": "Many displays dim by switching the backlight rapidly on and off, and at low brightness the duty cycle is short enough for sensitive users to perceive it. Gamut, resolution and cabling do not produce flicker."
   },
@@ -1393,13 +1393,13 @@
    "difficulty": 3,
    "stem": "A user reports their phone's rear camera produces blurred photographs while the front camera is sharp. Which should be tried FIRST?",
    "options": [
-    "Reset the network settings",
-    "Replace the phone's battery",
-    "Clean the rear lens and remove any case covering it",
-    "Replace the display"
+    "Replace the phone's battery and recheck the camera",
+    "Reset the network settings and restart the camera app",
+    "Replace the display assembly and recalibrate the sensor",
+    "Clean the rear lens and remove any case covering it"
    ],
    "answer_indexes": [
-    2
+    3
    ],
    "explanation": "One camera affected and the other not points at that lens, where fingerprints and badly fitting cases are the usual culprits. Battery, network and display have nothing to do with image sharpness."
   },
@@ -1429,13 +1429,13 @@
    "difficulty": 3,
    "stem": "A technician replaces a faulty switch and most devices work, but devices on one VLAN cannot reach anything. Which is the MOST likely cause?",
    "options": [
-    "The patch leads are the wrong category",
-    "The DNS server has failed",
+    "The devices need rebooting to pick up the new switch",
     "The VLAN configuration was not applied to the replacement switch",
-    "The devices need rebooting"
+    "The patch leads to those devices are the wrong category",
+    "The DNS server has failed for that part of the network"
    ],
    "answer_indexes": [
-    2
+    1
    ],
    "explanation": "A replacement switch starts with a default configuration, so VLAN assignments and trunk settings have to be reapplied. Cabling and DNS problems would not affect one VLAN specifically."
   },
@@ -1447,10 +1447,10 @@
    "difficulty": 3,
    "stem": "A laptop shows a wireless connection with full signal but no internet, and its address begins 169.254. Which is the cause?",
    "options": [
-    "The DNS server is unreachable",
-    "It associated with the access point but never received a DHCP lease",
-    "The wireless password is wrong",
-    "The laptop's antenna is disconnected"
+    "Its antenna is disconnected and the signal reading is false",
+    "It associated with the access point but never got a DHCP lease",
+    "It has the wrong wireless password and never associated at all",
+    "Its DNS server is unreachable, so nothing resolves by name"
    ],
    "answer_indexes": [
     1
@@ -1465,10 +1465,10 @@
    "difficulty": 4,
    "stem": "Staff report that the network slows dramatically every morning at the same time. Which investigation is MOST likely to identify the cause?",
    "options": [
-    "Change every user's password",
-    "Reinstall the network drivers on all machines",
-    "Check for scheduled tasks such as backups or update distribution running at that hour",
-    "Replace the core switch"
+    "Replace the core switch and watch whether the pattern persists",
+    "Reinstall the network drivers on all affected machines",
+    "Check for scheduled tasks such as backups running at that hour",
+    "Change every user's password in case credentials are shared"
    ],
    "answer_indexes": [
     2
@@ -1483,13 +1483,13 @@
    "difficulty": 3,
    "stem": "A technician finds that a workstation can reach internal servers but not a particular external website, while other workstations reach it normally. Which should be checked FIRST on that machine?",
    "options": [
-    "Its monitor cable",
-    "Its local hosts file and DNS cache",
-    "Its memory timings",
-    "Its power supply"
+    "Its power supply wattage rating",
+    "Its memory timings in the firmware",
+    "Its video cable and display settings",
+    "Its local hosts file and DNS cache"
    ],
    "answer_indexes": [
-    1
+    3
    ],
    "explanation": "One site failing from one machine while everything else works points at a local override or a stale cached answer. Hardware faults would not be specific to a single destination."
   },
@@ -1519,13 +1519,13 @@
    "difficulty": 3,
    "stem": "A print job appears in the queue, shows as printing, but nothing emerges and no error is displayed. Which should the technician check FIRST?",
    "options": [
-    "Whether the imaging drum is worn",
-    "Whether the paper is the wrong weight",
-    "Whether the printer is online and the queue is pointed at the right device",
-    "Whether the fuser has failed"
+    "Whether the fuser has failed and is no longer reaching temperature",
+    "Whether the printer is online and the queue targets that device",
+    "Whether the imaging drum is worn and leaving pages blank",
+    "Whether the loaded paper is the wrong weight for the tray"
    ],
    "answer_indexes": [
-    2
+    1
    ],
    "explanation": "A job that leaves the queue with nothing printed usually went to a device that is offline or is not the one in front of the user. Consumable faults produce errors or poor output rather than silence."
   },
@@ -1592,9 +1592,9 @@
    "stem": "A tablet charges only when the cable is held firmly, and a different cable behaves the same way. What is the MOST likely cause?",
    "options": [
     "The charging port's contacts or solder joints are damaged",
-    "The battery has failed",
-    "The charger is underpowered",
-    "The tablet needs a software update"
+    "The tablet needs a software update for its power management",
+    "The battery has failed and no longer holds a charge",
+    "The charger is underpowered for this model of tablet"
    ],
    "answer_indexes": [
     0
