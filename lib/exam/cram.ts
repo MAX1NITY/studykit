@@ -226,7 +226,7 @@ export const CRAM: CramSection[] = [
   {
     id: "cables",
     title: "Copper, fibre and connectors",
-    objective: "2.7",
+    objective: "3.2",
     why: "The category decides the speed and the distance, and 100 metres is the number.",
     table: {
       head: ["Cable", "Speed", "Distance"],
@@ -250,7 +250,7 @@ export const CRAM: CramSection[] = [
   {
     id: "laser",
     title: "The laser imaging process, in order",
-    objective: "3.7",
+    objective: "3.8",
     why: "Seven steps in a fixed order, and ordering questions ask for exactly that.",
     table: {
       head: ["#", "Step", "What happens"],
@@ -348,7 +348,7 @@ export const CRAM: CramSection[] = [
   {
     id: "usb",
     title: "USB, Thunderbolt and video",
-    objective: "3.1",
+    objective: "3.2",
     why: "Speeds and what a connector shape does and does not promise.",
     table: {
       head: ["Standard", "Speed"],
@@ -371,7 +371,7 @@ export const CRAM: CramSection[] = [
   {
     id: "display",
     title: "Display panels and symptoms",
-    objective: "3.2",
+    objective: "3.1",
     why: "Panel trade-offs, and the symptoms that point at a cable rather than a panel.",
     table: {
       head: ["Panel", "Strength", "Weakness"],
@@ -394,7 +394,7 @@ export const CRAM: CramSection[] = [
   {
     id: "mobile",
     title: "Mobile devices",
-    objective: "1.1",
+    objective: "5.4",
     why: "The symptoms are patterned, and the pattern is the mark.",
     notes: [
       "Poor wireless range after a screen or lid repair means the antenna leads in the lid were not reconnected. The card is still detected.",
@@ -449,6 +449,23 @@ export const CRAM: CramSection[] = [
   },
 
   {
+    id: "checkin",
+    title: "Check-in, and the ID that gets you in the room",
+    objective: "—",
+    why: "The one item on this sheet that can cost the fee before a question is asked.",
+    notes: [
+      "Check your own appointment confirmation email tonight, because the rule depends on how you are sitting it and the email is the authority. What follows is the published policy, not a reading of your booking.",
+      "At a test centre, CompTIA's policy is two original, unexpired IDs, with the first and last name matching your registration exactly. Online through OnVUE it is one unexpired government-issued ID carrying both a photo and your signature.",
+      "Expired ID is refused. Check the dates tonight, not in the car park.",
+      "A name mismatch is the common failure: a missing middle name, or a shortened first name against the booking. Fixing it means contacting CompTIA, which takes days rather than minutes.",
+      "Pearson VUE's guidance is that your ID should be issued by the country you are testing in. If your primary ID is not Australian, take your passport plus a second ID.",
+      "At the centre, expect a photograph and an electronic signature at the desk.",
+      "Arrive at least 15 minutes early. For an online sitting, check-in opens up to 30 minutes before and arriving more than 15 minutes late means you cannot test.",
+      "Take the confirmation email if you have it, and leave your phone, notes and watch in the locker. Nothing goes to the desk with you.",
+    ],
+  },
+
+  {
     id: "exam",
     title: "The exam itself",
     objective: "—",
@@ -470,6 +487,33 @@ export const CRAM: CramSection[] = [
       "Troubleshooting is the heaviest domain at 28%, and Networking at 23% is the one these papers say you are weakest on. Those two are over half the exam.",
     ],
   },
+];
+
+/**
+ * The shortest list worth reading in the car park: pure numbers, where a
+ * minute of recall now is a mark later. Everything here also appears in a
+ * section above, so this is a second pass and not new material.
+ */
+export const FINAL_PASS: { fact: string; recall: string }[] = [
+  { fact: "RDP", recall: "3389" },
+  { fact: "SMB/CIFS", recall: "445" },
+  { fact: "HTTP, HTTPS", recall: "80, 443" },
+  { fact: "DNS, DHCP", recall: "53, and 67 server 68 client" },
+  { fact: "POP3, IMAP", recall: "110 takes mail off, 143 leaves it on" },
+  { fact: "SSH, Telnet, SMTP", recall: "22, 23, 25" },
+  { fact: "FTP, LDAP, NetBIOS", recall: "20-21, 389, 137-139" },
+  { fact: "RAID minimum drives", recall: "0 and 1 need 2, 5 needs 3, 6 and 10 need 4" },
+  { fact: "RAID failures survived", recall: "0 none, 1 and 5 one, 6 two, 10 one per mirror" },
+  { fact: "RAID usable capacity", recall: "0 all, 1 and 10 half, 5 is n-1, 6 is n-2" },
+  { fact: "Subnet blocks", recall: ".192 is 64, .224 is 32, .240 is 16. Hosts are block minus 2" },
+  { fact: "APIPA", recall: "169.254.x.x means no DHCP lease was received" },
+  { fact: "SPF, DKIM, DMARC", recall: "all TXT records. There is no SPF record type" },
+  { fact: "2.4 GHz clear channels", recall: "1, 6 and 11, at 20 MHz" },
+  { fact: "Twisted pair limit", recall: "100 metres" },
+  { fact: "Laser process", recall: "process, charge, expose, develop, transfer, fuse, clean" },
+  { fact: "Troubleshooting step 1", recall: "identify the problem, gather information. Never replace a part first" },
+  { fact: "Select TWO", recall: "a wrong tick cancels a right one" },
+  { fact: "Blank answers", recall: "no penalty for wrong, so never leave one blank" },
 ];
 
 /** Sections that bear on an objective, for pointing a weak result at them. */

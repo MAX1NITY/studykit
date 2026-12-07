@@ -275,6 +275,97 @@ const ROUTER_PORTS = `<svg viewBox="0 0 660 220" xmlns="http://www.w3.org/2000/s
   ${marker(588, 152, "E")}
 </svg>`;
 
+/*
+ * Where each tool is used, rather than what each tool looks like. Five tool
+ * silhouettes drawn in flat line art are not reliably tellable apart, so that
+ * version of this question tested drawing comprehension rather than whether
+ * the student knows a punchdown from a crimper. The scene puts each tool's
+ * job on the page instead: the answer comes from what is happening at the
+ * lettered point, which is how the knowledge is actually used.
+ */
+const CABLE_RUN = `<svg viewBox="0 0 680 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A comms room and an office wall, with five lettered points where a cabling tool is needed">
+  <text x="160" y="24" ${LABEL}>Comms room</text>
+  <text x="510" y="24" ${LABEL}>Office</text>
+  <path d="M340 36 L340 420" ${LINE} stroke-dasharray="5 5"/>
+
+  <!-- A: loose conductors waiting to go into the back of the patch panel -->
+  <rect x="74" y="56" width="196" height="44" ${BOX}/>
+  <text x="172" y="83" ${LABEL}>Patch panel</text>
+  <path d="M56 62 L74 62 M56 70 L74 70 M56 78 L74 78 M56 86 L74 86" ${LINE}/>
+  <text x="172" y="120" ${LABEL}>Loose wires, not yet terminated</text>
+  ${marker(172, 150, "A")}
+
+  <!-- C: a switch port with nothing to plug into it -->
+  <rect x="74" y="196" width="196" height="44" ${BOX}/>
+  <text x="172" y="223" ${LABEL}>Switch</text>
+  <rect x="236" y="206" width="20" height="24" ${BOX}/>
+  <text x="172" y="260" ${LABEL}>One spare port, no device to hand</text>
+  ${marker(172, 290, "C")}
+
+  <!-- B: an unlabelled bundle arriving from the building -->
+  <path d="M120 344 q52 30 104 0" ${LINE}/>
+  <path d="M120 356 q52 30 104 0" ${LINE}/>
+  <path d="M120 368 q52 30 104 0" ${LINE}/>
+  <text x="172" y="400" ${LABEL}>Unlabelled bundle: which run is which?</text>
+  ${marker(172, 428, "B")}
+
+  <!-- D: a patch lead with a plug on one end and bare copper on the other -->
+  <rect x="580" y="62" width="26" height="20" ${BOX}/>
+  <path d="M470 72 L580 72" ${LINE}/>
+  <path d="M452 64 L470 64 M452 72 L470 72 M452 80 L470 80" ${LINE}/>
+  <text x="528" y="110" ${LABEL}>Patch lead, one end still bare</text>
+  ${marker(528, 140, "D")}
+
+  <!-- E: a finished run, both ends terminated, not yet proved -->
+  <rect x="396" y="250" width="56" height="64" ${BOX}/>
+  <text x="424" y="278" ${LABEL}>Wall</text>
+  <text x="424" y="293" ${LABEL}>outlet</text>
+  <rect x="604" y="250" width="56" height="64" ${BOX}/>
+  <text x="632" y="278" ${LABEL}>Wall</text>
+  <text x="632" y="293" ${LABEL}>outlet</text>
+  <path d="M452 282 L604 282" ${LINE}/>
+  <text x="528" y="348" ${LABEL}>Run terminated at both ends.</text>
+  <text x="528" y="362" ${LABEL}>Does every pin reach its pin?</text>
+  ${marker(528, 400, "E")}
+</svg>`;
+
+const STORAGE_BAY = `<svg viewBox="0 0 660 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Motherboard storage connectors and two drive types with five lettered positions">
+  <rect x="28" y="30" width="330" height="200" ${BOX}/>
+  <text x="193" y="22" ${LABEL}>Motherboard</text>
+
+  <!-- A: M.2, a long thin slot ending at a mounting standoff -->
+  <rect x="56" y="70" width="190" height="14" ${BOX}/>
+  <path d="M60 70 L60 84" ${LINE}/>
+  <circle cx="256" cy="77" r="5" ${BOX}/>
+  ${marker(151, 116, "A")}
+
+  <!-- B: SATA data, the narrow L-notched pair -->
+  <rect x="268" y="150" width="20" height="40" ${BOX}/>
+  <path d="M268 182 L288 182" ${LINE}/>
+  <rect x="300" y="150" width="20" height="40" ${BOX}/>
+  <path d="M300 182 L320 182" ${LINE}/>
+  ${marker(294, 214, "B")}
+
+  <!-- C: SATA power, wider and coming off the supply loom -->
+  <rect x="404" y="40" width="64" height="20" ${BOX}/>
+  <path d="M404 54 L468 54" ${LINE}/>
+  <path d="M468 50 q40 0 40 30" ${LINE}/>
+  <text x="546" y="54" ${LABEL}>From PSU</text>
+  ${marker(436, 84, "C")}
+
+  <!-- D: slim, no moving parts drawn, and an edge connector along one side -->
+  <rect x="404" y="152" width="124" height="44" ${BOX}/>
+  <path d="M404 186 L436 186 M444 186 L470 186" fill="none" stroke="currentColor" stroke-width="3.5"/>
+  ${marker(466, 222, "D")}
+
+  <!-- E: taller, with a platter and spindle visible through the lid -->
+  <rect x="404" y="264" width="150" height="92" ${BOX}/>
+  <circle cx="470" cy="310" r="34" ${BOX}/>
+  <circle cx="470" cy="310" r="6" ${BOX}/>
+  <path d="M504 288 q34 6 30 34" ${LINE}/>
+  ${marker(479, 378, "E")}
+</svg>`;
+
 export const DIAGRAMS: Record<string, string> = {
   "soho-topology": SOHO,
   motherboard: MOTHERBOARD,
@@ -284,6 +375,8 @@ export const DIAGRAMS: Record<string, string> = {
   t568b: T568B,
   "ap-channels": AP_CHANNELS,
   "router-ports": ROUTER_PORTS,
+  "cable-run": CABLE_RUN,
+  "storage-bay": STORAGE_BAY,
 };
 
 export function diagram(name: string | null | undefined): string | null {

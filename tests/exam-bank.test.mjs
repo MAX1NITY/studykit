@@ -19,6 +19,33 @@ assert.equal(
   "paper ids must be unique",
 );
 
+// A stem must not repeat across papers either. Within a paper a repeat is a
+// clerical slip; across papers it quietly destroys the point of a second
+// paper, because the student is re-sitting a question rather than meeting a
+// new one. Compared on the words that carry meaning, so rewording a stem
+// slightly does not count as a fresh question.
+const meaningful = (stem) =>
+  stem
+    .toLowerCase()
+    .replace(/[^a-z0-9 ]/g, "")
+    .split(/\s+/)
+    .filter((w) => w.length > 3)
+    .join(" ");
+
+const stemsSeen = new Map();
+for (const b of BANKS) {
+  for (const q of b.questions) {
+    const key = meaningful(q.stem);
+    const earlier = stemsSeen.get(key);
+    assert.ok(
+      !earlier,
+      `${b.id} ${q.id} repeats the stem of ${earlier}: a paper the student ` +
+        `has sat teaches nothing when it reappears`,
+    );
+    stemsSeen.set(key, `${b.id} ${q.id}`);
+  }
+}
+
 // No question id may repeat across papers: attempts are keyed by question id,
 // so a collision would mark one paper's answer against another's question.
 const everyId = BANKS.flatMap((b) => b.questions.map((q) => `${b.id}:${q.id}`));

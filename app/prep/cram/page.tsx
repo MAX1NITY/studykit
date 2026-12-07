@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { TopBar } from "@/components/chrome";
-import { CRAM } from "@/lib/exam/cram";
+import { CRAM, FINAL_PASS } from "@/lib/exam/cram";
 import { BANKS, bank, markPaper } from "@/lib/exam/bank";
 
 export const metadata = { title: "Cram sheet · Core 1" };
@@ -120,6 +120,28 @@ export default async function CramPage() {
             </a>
           ))}
         </nav>
+
+        {/* ------------------------------------------------- the car-park list */}
+        <section id="final" className="mt-12 scroll-mt-20">
+          <h2 className="read text-[20px]">The last twenty minutes</h2>
+          <p className="read mt-1 text-[14px] text-mute">
+            Numbers only, all of it repeated from below. If you read one thing
+            before going in, read this.
+          </p>
+          <dl className="mt-4 divide-y divide-rule/50">
+            {FINAL_PASS.map((row) => (
+              <div
+                key={row.fact}
+                className="flex flex-col gap-0.5 py-1.5 sm:flex-row sm:gap-4"
+              >
+                <dt className="text-[14px] font-medium sm:w-56 sm:shrink-0">
+                  {row.fact}
+                </dt>
+                <dd className="text-[14px] text-mute">{row.recall}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
         {ordered.map((section) => (
           <section key={section.id} id={section.id} className="mt-12 scroll-mt-20">
